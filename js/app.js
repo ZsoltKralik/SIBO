@@ -182,9 +182,7 @@
       const list = FOODS.filter(f => {
         if (state.status !== "all" && f.status !== state.status) return false;
         if (state.cat !== "all" && f.cat !== state.cat) return false;
-        if (q && !(f.name.toLowerCase().includes(q) ||
-                   f.note.toLowerCase().includes(q) ||
-                   (f.instead && f.instead.toLowerCase().includes(q)))) return false;
+        if (q && !f.name.toLowerCase().includes(q)) return false;
         return true;
       });
       foodGrid.innerHTML = list.map(foodCard).join("");
