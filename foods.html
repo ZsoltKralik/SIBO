@@ -3,45 +3,46 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Searchable Low-FODMAP food list for SIBO - 300+ foods including fast food and brands, each rated enjoy / moderate / avoid, with a 'try instead' alternative." />
+  <meta name="description" content="Search a low-FODMAP food guide with serving notes, product checks, alternatives and links to Monash University and NHS references." />
   <title>Food List · SIBO Plate</title>
 
   <link rel="preload" href="fonts/nunito-sans.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="css/styles.css?v=20260724-6" />
+  <link rel="stylesheet" href="css/styles.css?v=20261113-4" />
   <link rel="icon" href="assets/img/logo-v2.webp" />
 </head>
 <body data-page="foods">
   <main>
     <section id="explorer" class="section">
       <div class="section-head">
-        <span class="kicker">The food list</span>
-        <h2>Look up anything</h2>
-        <p class="section-sub">Search a food or filter by type. Red items show a quick <em>“try instead”</em> so you always know the alternative.</p>
+        <h1>Food List</h1>
+        <p class="section-sub">Search by name or filter by rating and category. Ratings apply to the first phase of the low-FODMAP diet.</p>
       </div>
 
       <div class="explorer-controls">
-        <div class="search-wrap">
-          <span class="search-icon" aria-hidden="true">🔍</span>
-          <input id="foodSearch" type="search" placeholder="Search... try “cola”, “steak”, “apple”, “pizza”" aria-label="Search foods" />
+        <div class="search-wrap" role="search" aria-label="Food List">
+          <svg class="search-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.25"/><path d="m15.2 15.2 4.3 4.3"/></svg>
+          <input id="foodSearch" type="search" placeholder="Try garlic, oats or apple" aria-label="Search foods" />
         </div>
-        <div class="status-filters" role="group" aria-label="Filter by safety">
-          <button class="chip chip-status is-active" data-status="all">All</button>
-          <button class="chip chip-status" data-status="green"><span class="dot dot-green"></span> Enjoy</button>
-          <button class="chip chip-status" data-status="yellow"><span class="dot dot-yellow"></span> Moderate</button>
-          <button class="chip chip-status" data-status="red"><span class="dot dot-red"></span> Avoid</button>
+        <div class="status-filters" role="group" aria-label="Filter by food rating">
+          <button class="chip chip-status is-active" type="button" data-status="all" aria-pressed="true">All</button>
+          <button class="chip chip-status s-green" type="button" data-status="green" aria-pressed="false"><span class="dot" aria-hidden="true"></span> Enjoy</button>
+          <button class="chip chip-status s-yellow" type="button" data-status="yellow" aria-pressed="false"><span class="dot" aria-hidden="true"></span> Moderate</button>
+          <button class="chip chip-status s-red" type="button" data-status="red" aria-pressed="false"><span class="dot" aria-hidden="true"></span> Avoid</button>
+          <button class="chip chip-status s-check" type="button" data-status="check" aria-pressed="false"><span class="dot" aria-hidden="true"></span> Check details</button>
         </div>
       </div>
 
       <div id="catFilters" class="cat-filters" role="group" aria-label="Filter by category"></div>
 
+      <p class="food-guide-note">Servings, preparation and ingredients can change a rating. <strong>Check details</strong> means the product or recipe varies. For foods or portions beyond this guide, see the <a href="https://www.monashfodmap.com/ibs-central/i-have-ibs/get-the-app/" target="_blank" rel="noopener noreferrer">Monash FODMAP Food Guide</a>.</p>
       <p id="resultCount" class="result-count" aria-live="polite"></p>
       <div id="foodGrid" class="food-grid"></div>
-      <p id="noResults" class="no-results" hidden>No foods match that search. Try another term.</p>
+      <p id="noResults" class="no-results" hidden>Try another name or clear a filter. For other foods and tested servings, consult the <a href="https://www.monashfodmap.com/ibs-central/i-have-ibs/get-the-app/" target="_blank" rel="noopener noreferrer">Monash FODMAP Food Guide</a>.</p>
     </section>
   </main>
 
-  <script src="js/data.js?v=20260724-1"></script>
-  <script src="js/layout.js?v=20260723-8"></script>
-  <script src="js/app.js?v=20260803-1"></script>
+  <script src="js/data.js?v=20261113-3"></script>
+  <script src="js/layout.js?v=20261113-1"></script>
+  <script src="js/app.js?v=20261113-4"></script>
 </body>
 </html>

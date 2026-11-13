@@ -9,7 +9,16 @@
   const $  = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
   const byId = (id) => document.getElementById(id);
-  const STATUS_LABEL = { green: "Enjoy", yellow: "Moderate", red: "Avoid" };
+  const STATUS_LABEL = { green: "Enjoy", yellow: "Moderate", red: "Avoid", check: "Check details" };
+
+  function selectFilterButton(buttons, activeButton) {
+    buttons.forEach(button => {
+      const selected = button === activeButton;
+      button.classList.toggle("is-active", selected);
+      button.setAttribute("aria-pressed", String(selected));
+    });
+  }
+
   const SHOW_ABBREVIATION_TOOLTIPS = document.body.dataset.page !== "home";
   const ABBREVIATIONS = {
     FODMAP: "Fermentable carbohydrates that can draw water into the gut and ferment, often causing gas, bloating or pain in sensitive people.",
@@ -38,7 +47,7 @@
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
       acceptNode(node) {
         const parent = node.parentElement;
-        if (!parent || skipTags.has(parent.tagName) || parent.closest(".abbr-term, .faq-extra, #sources")) return NodeFilter.FILTER_REJECT;
+        if (!parent || skipTags.has(parent.tagName) || parent.closest(".abbr-term, .faq-extra, .food-source, #sources")) return NodeFilter.FILTER_REJECT;
         ABBR_PATTERN.lastIndex = 0;
         return ABBR_PATTERN.test(node.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
       }
@@ -130,15 +139,61 @@
     window.addEventListener("resize", () => { if (activeTerm) placeTooltip(activeTerm); });
   }
 
-  /* --------------------------- HERO STAT --------------------------- */
+  function recipeImage(i) {
+    return RECIPE_SLUGS[i] ? `assets/img/recipes/${RECIPE_SLUGS[i]}.webp` : "";
+  }
+
+  function recipeThumbnail(r, i) {
+    const src = recipeImage(i);
+    return `<span class="recipe-thumb${src ? "" : " noimg"}">
+      ${src ? `<img src="${src}" alt="" loading="lazy" decoding="async" onerror="this.closest('.recipe-thumb').classList.add('noimg')">` : ""}
+      <span class="recipe-emoji" aria-hidden="true">${r.icon}</span>
+    </span>`;
+  }
+
+  /* --------------------------- HOME --------------------------- */
   (function () {
-    const el = byId("statFoods");
-    if (el) el.textContent = (Math.floor(FOODS.length / 10) * 10) + "+";
+    const grid = byId("homeRecipes");
+    if (!grid) return;
+
+    byId("statFoods").textContent = `Browse all ${FOODS.length} foods`;
+    byId("statRecipes").textContent = RECIPES.length;
+    byId("statDays").textContent = WEEK_PLAN.length;
+    byId("statCuisines").textContent = CUISINES.length;
+
+    const recipeLink = slug => `recipes.html?recipe=${encodeURIComponent(slug)}`;
+
+    grid.innerHTML = HOME_RECIPE_SLUGS.map(slug => {
+      const i = RECIPE_SLUGS.indexOf(slug);
+      const r = RECIPES[i];
+      if (!r) return "";
+      const category = RECIPE_CATS.find(c => c.id === r.meal);
+      return `
+        <a class="home-recipe" href="${recipeLink(slug)}">
+          ${recipeThumbnail(r, i)}
+          <div class="home-recipe-body">
+            <span class="home-label">${category.label}</span>
+            <h3>${r.name}</h3>
+            <div class="home-recipe-meta">
+              <span>${r.time} · ${r.serves}</span>
+              <span class="home-link-arrow" aria-hidden="true">↗</span>
+            </div>
+          </div>
+        </a>`;
+    }).join("");
+    grid.hidden = !grid.childElementCount;
   })();
 
   /* --------------------------- AT A GLANCE --------------------------- */
   fill("glanceEat", CHEAT_SHEET.eat.map(r =>
     `<li><span class="g-group">${r.group}</span><span class="g-items">${r.items}</span></li>`).join(""));
+  if (byId("glanceModerate")) {
+    const foods = CHEAT_SHEET.moderate
+      .map(name => FOODS.find(food => food.name === name && food.status === "yellow"))
+      .filter(Boolean);
+    fill("glanceModerate", foods.map(food =>
+      `<li><span class="g-group">${food.name}</span><span class="g-items">${food.note}</span></li>`).join(""));
+  }
   fill("glanceAvoid", CHEAT_SHEET.avoid.map(r =>
     `<li><span class="g-group">${r.group}</span><span class="g-items">${r.items}</span></li>`).join(""));
   fill("principles", PRINCIPLES.map(p => `
@@ -153,64 +208,84 @@
     const foodGrid = byId("foodGrid");
     if (!foodGrid) return;
 
-    const state = { status: "all", cat: "all", query: "" };
+    const foodSearch = byId("foodSearch");
+    const params = new URLSearchParams(window.location.search);
+    const status = params.get("status");
+    foodSearch.value = params.get("q") || "";
+    const state = { status: Object.hasOwn(STATUS_LABEL, status) ? status : "all", cat: "all", query: foodSearch.value };
+    const statusFilters = $(".status-filters");
+    const statusButtons = $$(".chip-status", statusFilters);
     const catFilters = byId("catFilters");
     const resultCount = byId("resultCount");
     const noResults = byId("noResults");
+    const foods = FOODS.map(food => ({
+      food,
+      searchNames: [food.name, ...(food.aliases || [])].map(normalizeFoodSearch)
+    }));
 
-    catFilters.innerHTML = [`<button class="cat-chip is-active" data-cat="all">All categories</button>`]
+    catFilters.innerHTML = [`<button class="cat-chip is-active" type="button" data-cat="all" aria-pressed="true">All categories</button>`]
       .concat(FOOD_CATEGORIES.map(c =>
-        `<button class="cat-chip" data-cat="${c.id}"><span class="cat-ico"><img src="assets/img/categories/${c.id}.webp" alt="" loading="lazy" onerror="this.closest('.cat-ico').classList.add('noimg')"><span class="cat-emoji" aria-hidden="true">${c.icon}</span></span> ${c.label}</button>`
+        `<button class="cat-chip" type="button" data-cat="${c.id}" aria-pressed="false"><span class="cat-ico"><img src="assets/img/categories/${c.id}.webp" alt="" loading="lazy" onerror="this.closest('.cat-ico').classList.add('noimg')"><span class="cat-emoji" aria-hidden="true">${c.icon}</span></span> ${c.label}</button>`
       )).join("");
 
     function foodCard(f) {
       const instead = f.instead
-        ? `<div class="food-instead">→ try instead: <b>${f.instead}</b></div>` : "";
+        ? `<div class="food-instead rating-surface s-green">→ try instead: <b>${f.instead}</b></div>` : "";
+      const source = FOOD_SOURCES[f.source];
+      const sourceLink = source
+        ? `<a class="food-source" href="${source.url}" aria-label="${source.name}" target="_blank" rel="noopener noreferrer">${source.label} <span aria-hidden="true">↗</span></a>` : "";
       return `
-        <article class="food-card s-${f.status}">
+        <article class="food-card rating-surface s-${f.status}">
           <div class="food-card-top">
             <span class="food-name">${f.name}</span>
             <span class="food-badge">${STATUS_LABEL[f.status]}</span>
           </div>
           <p class="food-note">${f.note}</p>
           ${instead}
+          ${sourceLink}
         </article>`;
     }
 
+    function normalizeFoodSearch(value) {
+      return value.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+    }
+
     function renderFoods() {
-      const q = state.query.trim().toLowerCase();
-      const list = FOODS.filter(f => {
-        if (state.status !== "all" && f.status !== state.status) return false;
-        if (state.cat !== "all" && f.cat !== state.cat) return false;
-        if (q && !f.name.toLowerCase().includes(q)) return false;
-        return true;
-      });
+      const query = normalizeFoodSearch(state.query);
+      const list = foods
+        .filter(({food, searchNames}) =>
+          (state.status === "all" || food.status === state.status) &&
+          (state.cat === "all" || food.cat === state.cat) &&
+          searchNames.some(name => name.includes(query)))
+        .map(({food}) => food);
       foodGrid.innerHTML = list.map(foodCard).join("");
       annotateAbbreviations(foodGrid);
       noResults.hidden = list.length !== 0;
-      const g = list.filter(f => f.status === "green").length;
-      const y = list.filter(f => f.status === "yellow").length;
-      const r = list.filter(f => f.status === "red").length;
-      resultCount.textContent = list.length
-        ? `${list.length} foods · ${g} enjoy · ${y} moderate · ${r} to avoid`
-        : "";
+      const counts = Object.fromEntries(Object.keys(STATUS_LABEL).map(key => [key, 0]));
+      list.forEach(food => { counts[food.status] += 1; });
+      const breakdown = Object.keys(STATUS_LABEL)
+        .filter(key => counts[key])
+        .map(key => `${counts[key]} ${STATUS_LABEL[key].toLowerCase()}`);
+      const total = `${list.length} ${list.length === 1 ? "food" : "foods"}`;
+      resultCount.textContent = list.length ? [total, ...breakdown].join(" · ") : "No matching foods";
     }
 
-    $$(".chip-status").forEach(btn => btn.addEventListener("click", () => {
-      $$(".chip-status").forEach(b => b.classList.remove("is-active"));
-      btn.classList.add("is-active");
+    statusFilters.addEventListener("click", (e) => {
+      const btn = e.target.closest(".chip-status");
+      if (!btn) return;
       state.status = btn.dataset.status;
+      selectFilterButton(statusButtons, btn);
       renderFoods();
-    }));
+    });
     catFilters.addEventListener("click", (e) => {
       const btn = e.target.closest(".cat-chip");
       if (!btn) return;
-      $$(".cat-chip", catFilters).forEach(b => b.classList.remove("is-active"));
-      btn.classList.add("is-active");
+      selectFilterButton($$(".cat-chip", catFilters), btn);
       state.cat = btn.dataset.cat;
       renderFoods();
     });
-    byId("foodSearch").addEventListener("input", (e) => { state.query = e.target.value; renderFoods(); });
+    foodSearch.addEventListener("input", (e) => { state.query = e.target.value; renderFoods(); });
+    selectFilterButton(statusButtons, statusButtons.find(button => button.dataset.status === state.status));
     renderFoods();
   })();
 
@@ -222,12 +297,12 @@
         <h3>${s.avoid}</h3>
       </header>
       <div class="swap-body">
-        <div class="swap-skip">
+        <div class="swap-skip rating-surface s-red">
           <span class="swap-tag skip"><span class="swap-mark" aria-hidden="true">✕</span> Skip</span>
           <p class="swap-why">${s.avoidWhy}</p>
         </div>
         <div class="swap-connector" aria-hidden="true"><span>↓</span></div>
-        <div class="swap-pick">
+        <div class="swap-pick rating-surface s-green">
           <span class="swap-tag pick"><span class="swap-mark" aria-hidden="true">✓</span> Enjoy instead</span>
           <p class="swap-eat">${s.eat}</p>
           <p class="swap-how">${s.eatHow}</p>
@@ -262,19 +337,10 @@
     const hasCats   = typeof RECIPE_CATS !== "undefined";
     let activeCat = "all";
 
-    function recipeImg(i) {
-      return (typeof RECIPE_SLUGS !== "undefined" && RECIPE_SLUGS[i])
-        ? `assets/img/recipes/${RECIPE_SLUGS[i]}.webp` : "";
-    }
-
     function recipeCard(r, i) {
-      const src = recipeImg(i);
-      const thumb = src
-        ? `<span class="recipe-thumb"><img src="${src}" alt="" loading="lazy" onerror="this.closest('.recipe-thumb').classList.add('noimg')"><span class="recipe-emoji" aria-hidden="true">${r.icon}</span></span>`
-        : `<span class="recipe-thumb noimg"><span class="recipe-emoji" aria-hidden="true">${r.icon}</span></span>`;
       return `
-      <button class="recipe-card" data-recipe="${i}">
-        ${thumb}
+      <button class="recipe-card" type="button" data-recipe="${i}" aria-haspopup="dialog">
+        ${recipeThumbnail(r, i)}
         <span class="recipe-card-body">
           <h3>${r.name}</h3>
           <p class="recipe-tagline">${r.tagline}</p>
@@ -302,15 +368,14 @@
     }
 
     if (filtersEl && hasCats) {
-      filtersEl.innerHTML = [`<button class="cat-chip is-active" data-cat="all">All recipes</button>`]
+      filtersEl.innerHTML = [`<button class="cat-chip is-active" type="button" data-cat="all" aria-pressed="true">All recipes</button>`]
         .concat(RECIPE_CATS.map(c =>
-          `<button class="cat-chip" data-cat="${c.id}"><span class="cat-ico"><img src="assets/img/recipe-cats/${c.id}.webp" alt="" loading="lazy" onerror="this.closest('.cat-ico').classList.add('noimg')"><span class="cat-emoji" aria-hidden="true">${c.icon}</span></span> ${c.label}</button>`
+          `<button class="cat-chip" type="button" data-cat="${c.id}" aria-pressed="false"><span class="cat-ico"><img src="assets/img/recipe-cats/${c.id}.webp" alt="" loading="lazy" onerror="this.closest('.cat-ico').classList.add('noimg')"><span class="cat-emoji" aria-hidden="true">${c.icon}</span></span> ${c.label}</button>`
         )).join("");
       filtersEl.addEventListener("click", (e) => {
         const btn = e.target.closest(".cat-chip");
         if (!btn) return;
-        $$(".cat-chip", filtersEl).forEach(b => b.classList.remove("is-active"));
-        btn.classList.add("is-active");
+        selectFilterButton($$(".cat-chip", filtersEl), btn);
         activeCat = btn.dataset.cat;
         renderRecipes();
       });
@@ -320,12 +385,14 @@
 
     const modal = byId("recipeModal");
     const modalBody = byId("modalBody");
-    let lastFocused = null;
+    const modalClose = $(".modal-close", modal);
+    const pageUrl = new URL(window.location.href);
+    let recipeTrigger = null;
 
-    function openRecipe(i) {
+    function openRecipe(i, trigger = null) {
       const r = RECIPES[i];
       if (!r) return;
-      const src = recipeImg(i);
+      const src = recipeImage(i);
       const figure = src
         ? `<div class="modal-figure"><img src="${src}" alt="${r.name}" loading="lazy" onerror="this.closest('.modal-figure').classList.add('noimg')"><span class="modal-emoji" aria-hidden="true">${r.icon}</span></div>`
         : `<div class="modal-figure noimg"><span class="modal-emoji" aria-hidden="true">${r.icon}</span></div>`;
@@ -341,22 +408,33 @@
         <ol class="modal-steps">${r.steps.map(x => `<li>${x}</li>`).join("")}</ol>
         ${r.safety ? `<div class="modal-safety">⚠️ ${r.safety}</div>` : ""}`;
       annotateAbbreviations(modalBody);
-      lastFocused = document.activeElement;
-      modal.hidden = false;
+      recipeTrigger = trigger;
+      modal.showModal();
       document.body.style.overflow = "hidden";
-      $(".modal-close", modal).focus();
+      modal.scrollTop = 0;
     }
-    function closeRecipe() {
-      modal.hidden = true;
-      document.body.style.overflow = "";
-      if (lastFocused) lastFocused.focus();
-    }
+
     recipeGrid.addEventListener("click", (e) => {
       const card = e.target.closest("[data-recipe]");
-      if (card) openRecipe(Number(card.dataset.recipe));
+      if (card) openRecipe(Number(card.dataset.recipe), card);
     });
-    modal.addEventListener("click", (e) => { if (e.target.hasAttribute("data-close")) closeRecipe(); });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !modal.hidden) closeRecipe(); });
+
+    modalClose.addEventListener("click", () => modal.close());
+    modal.addEventListener("click", (e) => { if (e.target === modal) modal.close(); });
+    modal.addEventListener("close", () => {
+      document.body.style.overflow = "";
+      if (recipeTrigger) {
+        recipeTrigger.focus({ preventScroll: true });
+      } else {
+        // History cannot always rewrite a file: URL.
+        pageUrl.searchParams.delete("recipe");
+        try { window.history.replaceState(window.history.state, "", pageUrl); } catch (e) {}
+        $(".cat-chip.is-active", filtersEl)?.focus({ preventScroll: true });
+      }
+    });
+
+    const linkedRecipe = RECIPE_SLUGS.indexOf(pageUrl.searchParams.get("recipe"));
+    if (linkedRecipe !== -1) openRecipe(linkedRecipe);
   })();
 
   /* --------------------------- CUISINES --------------------------- */
@@ -372,11 +450,14 @@
         <h3>${c.name}</h3>
         <span class="verdict ${c.verdict}">${c.verdictLabel}</span>
       </div>
-      <p class="cuisine-list-label order">✓ Order this</p>
-      <ul class="cuisine-list order">${c.order.map(x => `<li>${x}</li>`).join("")}</ul>
-      <hr class="cuisine-divider" />
-      <p class="cuisine-list-label skip">✕ Skip / ask to change</p>
-      <ul class="cuisine-list skip">${c.skip.map(x => `<li>${x}</li>`).join("")}</ul>
+      <div class="cuisine-options rating-surface s-green">
+        <p class="cuisine-list-label">Order this</p>
+        <ul class="cuisine-list order">${c.order.map(x => `<li>${x}</li>`).join("")}</ul>
+      </div>
+      <div class="cuisine-options rating-surface s-red">
+        <p class="cuisine-list-label">Skip / ask to change</p>
+        <ul class="cuisine-list skip">${c.skip.map(x => `<li>${x}</li>`).join("")}</ul>
+      </div>
     </article>`;
   }).join(""));
 
@@ -384,7 +465,7 @@
   fill("phaseTrack", PHASES.map(p => `
     <article class="phase-card p-${p.color}">
       <div class="phase-num">${p.num}</div>
-      <h3>${p.name}</h3>
+      <h2>${p.name}</h2>
       <span class="phase-duration">${p.duration}</span>
       <p>${p.blurb}</p>
     </article>`).join(""));
@@ -401,8 +482,6 @@
     `<li><a href="${s.url}" target="_blank" rel="noopener noreferrer">${s.name}</a></li>`).join(""));
 
   if (SHOW_ABBREVIATION_TOOLTIPS) {
-    annotateAbbreviations($(".hero"));
-    annotateAbbreviations($(".disclaimer"));
     annotateAbbreviations($("main"));
     initAbbreviationTooltips();
   }

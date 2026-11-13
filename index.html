@@ -3,108 +3,171 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="SIBO Plate - a free, expertly-researched Low-FODMAP guide to what to eat with SIBO. Look up 300+ foods (including fast food & brands), simple swaps, snacks, recipes and eating-out tips." />
-  <title>SIBO Plate · Your Free Low-FODMAP Eating Guide</title>
+  <meta name="description" content="Understand small intestinal bacterial overgrowth and how the low-FODMAP diet works. Look up foods and portions, find swaps and browse recipes." />
+  <title>SIBO Plate · Your Free Low-FODMAP Food Guide</title>
 
   <link rel="preload" href="fonts/nunito-sans.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="css/styles.css?v=20260724-6" />
+  <link rel="stylesheet" href="css/styles.css?v=20261113-4" />
+  <link rel="stylesheet" href="css/home.css?v=20261113-4" />
   <link rel="icon" href="assets/img/logo-v2.webp" />
 </head>
 <body data-page="home">
-
-  <!-- ============================ HERO ============================ -->
-  <section class="hero">
-    <div class="hero-content">
-      <p class="eyebrow">Low-FODMAP · Small Intestinal Bacterial Overgrowth</p>
-      <h1>Eat well again,<br><span class="accent">without the guesswork.</span></h1>
-      <p class="lede">
-        A free, expertly-researched guide to living with SIBO. Look up any food - from
-        spinach to a <em>Big Mac</em> - and know in a glance whether to <strong>enjoy it</strong>,
-        <strong>keep it small</strong>, or <strong>swap it for something better</strong>.
-      </p>
-      <div class="hero-cta">
-        <a href="foods.html" class="btn btn-primary">Look up a food</a>
-        <a href="#glance" class="btn btn-ghost">See the essentials</a>
-      </div>
-
-      <dl class="hero-stats">
-        <div><dt id="statFoods">200+</dt><dd>foods rated</dd></div>
-        <div><dt>3</dt><dd>traffic-light levels</dd></div>
-        <div><dt>Monash</dt><dd>Low-FODMAP basis</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <!-- ============================ DISCLAIMER ============================ -->
-  <div class="disclaimer" role="note">
-    <span class="disclaimer-icon" aria-hidden="true">🩺</span>
-    <p>
-      <strong>Educational guidance, not medical advice.</strong> Tolerance is individual, and the
-      strict Low-FODMAP phase is meant to be <strong>temporary</strong> - followed by structured
-      reintroduction. Please work alongside your doctor or a registered dietitian.
-    </p>
-  </div>
-
   <main>
+    <header class="home-hero" aria-labelledby="home-title">
+      <div class="home-shell home-hero-inner">
+        <h1 id="home-title">Understanding SIBO <span>and low-FODMAP</span></h1>
+      </div>
+    </header>
 
-    <!-- ============================ WHAT IS SIBO ============================ -->
-    <section id="about-sibo" class="section sibo-intro" aria-labelledby="sibo-title">
-      <div class="sibo-intro-grid">
-        <div class="sibo-intro-copy">
-          <span class="kicker">Understanding SIBO</span>
-          <h2 id="sibo-title">What is SIBO?</h2>
-          <p class="sibo-summary">SIBO, or Small Intestinal Bacterial Overgrowth, is a condition where bacteria are present in unusually high numbers or an altered balance in the small intestine. They can ferment food earlier than it should be processed, which may contribute to bloating, gas, abdominal pain and changes in bowel habits.</p>
-          <p>Symptoms can overlap with other digestive conditions, so diagnosis and treatment should be guided by a clinician. The food guidance here is designed to make everyday eating feel clearer while you build a plan with your care team.</p>
-          <a class="sibo-learn" href="journey.html">Explore the 3-phase journey <span aria-hidden="true">&rarr;</span></a>
-        </div>
-        <figure class="sibo-visual">
-          <img src="assets/img/illustrations/sibo-overgrowth.webp" width="1536" height="1024" alt="Illustration of the small intestine with a localized cluster of bacteria in one loop" decoding="async" />
+    <div class="home-shell home-basics">
+      <section id="about-sibo" class="home-explainer home-explainer-sibo" aria-labelledby="sibo-title">
+        <figure class="home-sibo-image">
+          <img src="assets/img/illustrations/sibo-overgrowth.webp" width="1536" height="1024" alt="Illustration highlighting bacteria in one loop of the small intestine" decoding="async" onerror="this.closest('figure').hidden = true" />
         </figure>
-      </div>
-    </section>
-    <!-- ============================ AT A GLANCE ============================ -->
-    <section id="glance" class="section">
-      <div class="section-head">
-        <span class="kicker">Start here</span>
-        <h2>Your plate, at a glance</h2>
-        <p class="section-sub">The whole diet in one view. Build meals from the left, go easy on the right - then dive into the full food list.</p>
-      </div>
+        <div class="home-explainer-body">
+          <h2 id="sibo-title">What is SIBO?</h2>
+          <p><strong>SIBO</strong> stands for small intestinal bacterial overgrowth. It happens when too many bacteria are present in the small intestine.</p>
+          <p>Bloating, gas, pain and diarrhoea can occur. These symptoms overlap with irritable bowel syndrome (IBS), so a clinician can help determine the cause.</p>
+          <a class="home-source-link" href="https://patient.gastro.org/small-intestinal-bacterial-overgrowth-sibo/">American Gastroenterological Association <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
 
+      <section id="about-low-fodmap" class="home-explainer home-explainer-diet" aria-labelledby="diet-title">
+        <h2 id="diet-title">What is a low-FODMAP diet?</h2>
+        <p><strong>FODMAPs are fermentable carbohydrates</strong> in foods like milk and garlic. They can draw water into the gut, and bacteria can ferment them into gas. The diet starts by swapping high-FODMAP foods for lower-FODMAP choices.</p>
+        <p>It is best studied for IBS. For SIBO, it may help manage symptoms. Diagnosis and treatment are separate steps with your clinician.</p>
+        <ol class="home-diet-steps" role="list">
+          <li>Reduce <span>2-6 weeks</span></li>
+          <li>Reintroduce <span>Test tolerance</span></li>
+          <li>Personalise <span>Keep tolerated foods</span></li>
+        </ol>
+        <div class="home-explainer-links">
+          <a class="home-source-link" href="https://www.monashfodmap.com/ibs-central/i-have-ibs/starting-the-low-fodMAP-diet/">Monash University <span aria-hidden="true">↗</span></a>
+          <a class="home-text-link" href="journey.html">Explore the three phases <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+    </div>
+
+    <section id="lookup" class="home-shell home-lookup" aria-labelledby="lookup-title">
+      <div class="home-lookup-heading">
+        <h2 id="lookup-title">Look up a food</h2>
+        <p>Check portions and find alternatives for the first phase.</p>
+      </div>
+      <div>
+        <form class="home-search" action="foods.html" method="get" role="search" aria-label="Food List">
+          <label for="homeFoodSearch" class="visually-hidden">Search the Food List</label>
+          <svg class="home-search-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.25"/><path d="m15.2 15.2 4.3 4.3"/></svg>
+          <input id="homeFoodSearch" name="q" type="search" placeholder="Enter a food" />
+          <button type="submit">Search foods</button>
+        </form>
+        <div class="home-lookup-links">
+          <a href="foods.html"><span id="statFoods">Browse the Food List</span><span aria-hidden="true">→</span></a>
+          <a href="#glance">See the essentials <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <ul class="home-ratings" role="list" aria-label="Browse foods by rating">
+        <li>
+          <a class="home-rating rating-surface s-green" href="foods.html?status=green">
+            <span class="home-rating-mark" aria-hidden="true">✓</span>
+            <span><strong>Enjoy</strong><span class="home-rating-description">Low-FODMAP options</span></span>
+            <span class="home-rating-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="home-rating rating-surface s-yellow" href="foods.html?status=yellow">
+            <span class="home-rating-mark" aria-hidden="true">~</span>
+            <span><strong>Moderate</strong><span class="home-rating-description">Portion-sensitive foods</span></span>
+            <span class="home-rating-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="home-rating rating-surface s-red" href="foods.html?status=red">
+            <span class="home-rating-mark" aria-hidden="true">×</span>
+            <span><strong>Avoid</strong><span class="home-rating-description">High-FODMAP foods</span></span>
+            <span class="home-rating-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section id="glance" class="home-shell home-section" aria-labelledby="glance-title">
+      <div class="home-section-heading">
+        <div>
+          <h2 id="glance-title">Your plate, at a glance</h2>
+          <p>A quick reference for the restriction phase. Use the Food List for portions and swaps.</p>
+        </div>
+        <a class="home-text-link" href="foods.html">Explore the Food List <span aria-hidden="true">→</span></a>
+      </div>
+      <aside class="home-note" aria-label="Educational guidance">
+        <span class="home-note-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>
+        </span>
+        <p><strong>Educational guidance, not medical advice.</strong> Food tolerance varies. Use this guide alongside your doctor or a registered dietitian. <a href="journey.html#sources">View sources</a></p>
+      </aside>
       <div class="glance-grid">
-        <div class="glance-panel glance-eat">
-          <h3><span class="glance-badge eat">Enjoy</span> Build your plate from these</h3>
+        <div class="glance-panel rating-surface s-green">
+          <h3><span class="glance-badge">Enjoy</span> Build your plate</h3>
           <ul id="glanceEat" class="glance-list"></ul>
         </div>
-        <div class="glance-panel glance-avoid">
-          <h3><span class="glance-badge avoid">Avoid</span> Leave these off for now</h3>
+        <div class="glance-panel rating-surface s-yellow">
+          <h3><span class="glance-badge">Moderate</span> Check portions</h3>
+          <ul id="glanceModerate" class="glance-list"></ul>
+        </div>
+        <div class="glance-panel rating-surface s-red">
+          <h3><span class="glance-badge">Avoid</span> Leave off for now</h3>
           <ul id="glanceAvoid" class="glance-list"></ul>
         </div>
       </div>
-
-      <div id="principles" class="principles-grid"></div>
+      <details class="home-principles">
+        <summary>Four tips for everyday meals</summary>
+        <div id="principles" class="principles-grid"></div>
+      </details>
     </section>
 
-    <!-- ============================ QUICK LINKS ============================ -->
-    <section class="section section-alt">
-      <div class="section-head">
-        <span class="kicker">Explore</span>
-        <h2>Everything in SIBO Plate</h2>
-        <p class="section-sub">Jump straight to what you need.</p>
+    <section class="home-tools" aria-label="More ways to explore">
+      <ul class="home-shell home-tools-list">
+        <li>
+          <a href="swaps.html">
+            <span class="home-tool-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4 4-4-4 4-4"/></svg>
+            </span>
+            <span><strong>Find a swap</strong><span class="home-tool-description">Alternatives for familiar favourites</span></span>
+            <span class="home-tool-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="meals.html">
+            <span class="home-tool-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m-12 4h3m3 0h2m-8 3h3"/></svg>
+            </span>
+            <span><strong>Plan your week</strong><span class="home-tool-description"><span id="statDays">7</span> days of sample meals</span></span>
+            <span class="home-tool-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="eating-out.html">
+            <span class="home-tool-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 3v5a3 3 0 0 0 6 0V3M7 3v18m12 0V3c-2 0-4 3.5-4 7v2h4"/></svg>
+            </span>
+            <span><strong>Plan a meal out</strong><span class="home-tool-description">What to order across <span id="statCuisines">21</span> cuisines</span></span>
+            <span class="home-tool-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="home-shell home-section" aria-labelledby="home-recipes-title">
+      <div class="home-section-heading">
+        <h2 id="home-recipes-title">Find something to cook</h2>
+        <a class="home-text-link" href="recipes.html"><span>Browse all <span id="statRecipes">90</span> recipes</span><span aria-hidden="true">→</span></a>
       </div>
-      <div class="quicklinks-grid">
-        <a class="quicklink-card" href="foods.html"><span class="ql-icon" aria-hidden="true">🔍</span><h3>Food List</h3><p>Look up 300+ foods - including fast food &amp; brands.</p><span class="ql-go">Open →</span></a>
-        <a class="quicklink-card" href="swaps.html"><span class="ql-icon" aria-hidden="true">🔄</span><h3>Swaps</h3><p>Eat this, not that - easy gut-friendly trades.</p><span class="ql-go">Open →</span></a>
-        <a class="quicklink-card" href="meals.html"><span class="ql-icon" aria-hidden="true">🍽️</span><h3>A Week's Food</h3><p>A full, easy Low-FODMAP sample week.</p><span class="ql-go">Open →</span></a>
-        <a class="quicklink-card" href="recipes.html"><span class="ql-icon" aria-hidden="true">👩‍🍳</span><h3>Recipes</h3><p>78 gut-friendly recipes, filterable by type.</p><span class="ql-go">Open →</span></a>
-        <a class="quicklink-card" href="eating-out.html"><span class="ql-icon" aria-hidden="true">🍴</span><h3>Eating Out</h3><p>What to order &amp; skip across 21 cuisines.</p><span class="ql-go">Open →</span></a>
-        <a class="quicklink-card" href="journey.html"><span class="ql-icon" aria-hidden="true">🧭</span><h3>The Journey</h3><p>The 3 phases, FAQ &amp; kitchen tips.</p><span class="ql-go">Open →</span></a>
-      </div>
+      <div id="homeRecipes" class="home-recipe-grid" hidden></div>
     </section>
 
   </main>
 
-  <script src="js/data.js?v=20260724-1"></script>
-  <script src="js/layout.js?v=20260723-8"></script>
-  <script src="js/app.js?v=20260803-1"></script>
+  <script src="js/data.js?v=20261113-3"></script>
+  <script src="js/layout.js?v=20261113-1"></script>
+  <script src="js/app.js?v=20261113-4"></script>
 </body>
 </html>

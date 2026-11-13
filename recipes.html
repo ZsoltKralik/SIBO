@@ -7,7 +7,7 @@
   <title>Recipes · SIBO Plate</title>
 
   <link rel="preload" href="fonts/nunito-sans.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="css/styles.css?v=20260724-6" />
+  <link rel="stylesheet" href="css/styles.css?v=20261113-4" />
   <link rel="icon" href="assets/img/logo-v2.webp" />
 </head>
 <body data-page="recipes">
@@ -15,8 +15,8 @@
     <section id="recipes" class="section">
       <div class="section-head">
         <span class="kicker">Cook with confidence</span>
-        <h2>Recipes that just work</h2>
-        <p class="section-sub">90 gut-friendly recipes - every ingredient sits on the green or yellow list. Filter by type, then tap a card for the full method.</p>
+        <h1>Recipes that just work</h1>
+        <p class="section-sub">Explore 90 recipes inspired by low-FODMAP ingredients. Check portions and packaged ingredients in the Food List as you plan a meal.</p>
       </div>
 
       <div id="recipeFilters" class="cat-filters" role="group" aria-label="Filter recipes by type"></div>
@@ -26,16 +26,15 @@
   </main>
 
   <!-- ============================ RECIPE MODAL ============================ -->
-  <div id="recipeModal" class="modal" hidden>
-    <div class="modal-backdrop" data-close></div>
-    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <button class="modal-close" data-close aria-label="Close recipe">×</button>
+  <dialog id="recipeModal" class="modal" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button class="modal-close" type="button" aria-label="Close recipe" autofocus>×</button>
       <div id="modalBody"></div>
     </div>
-  </div>
+  </dialog>
 
-  <script src="js/data.js?v=20260724-1"></script>
-  <script src="js/layout.js?v=20260723-8"></script>
-  <script src="js/app.js?v=20260803-1"></script>
+  <script src="js/data.js?v=20261113-3"></script>
+  <script src="js/layout.js?v=20261113-1"></script>
+  <script src="js/app.js?v=20261113-4"></script>
 </body>
 </html>

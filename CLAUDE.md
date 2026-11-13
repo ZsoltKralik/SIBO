@@ -7,14 +7,14 @@ Context for an AI assistant picking up this repo cold. Human docs:
 ## What this is
 **SIBO Plate** is a free, **static, fully-offline** website giving **Low-FODMAP**
 eating guidance for people with **SIBO** (Small Intestinal Bacterial Overgrowth):
-a searchable food list, "eat this, not that" swaps, 78 recipes, a 7-day meal plan,
+a searchable food list, ingredient swaps, 90 recipes, a 7-day meal plan,
 and an eating-out guide. It is framed **positively** (what you *can* eat, not just
 restrictions).
 
-- Location: `C:\CLAUDE\SIBO` · GitHub: `https://github.com/ZsoltKralik/SIBO` (branch `main`).
-- **Status: work in progress, NOT launched.** Owner will host on **Cloudflare**
-  (custom domain) once ready. Do **not** publish or enable GitHub Pages. Keep `main`
-  in sync as the project evolves.
+- GitHub: `https://github.com/ZsoltKralik/SIBO` (branch `main`).
+- Production uses the existing Cloudflare Worker at `https://sibo.zsolt-kralik.workers.dev/`.
+  Workers Builds deploys from `main`. Keep public files within the allowlist in `.assetsignore`
+  and follow the publishing checks in [`README.md`](README.md#-publishing).
 - `gh` CLI is **not** installed; plain `git` is configured (push works).
 
 ## Hard constraints - do not break these
@@ -26,17 +26,18 @@ restrictions).
   works from root or any subpath. Never use leading-slash absolute URLs.
 - **`.env` (the real API key) is git-ignored - never commit it.** Only `.env.example`
   is committed.
-- Framework is **Low-FODMAP (Monash University)**. Food ratings/portions follow it;
-  **verify a rating before asserting** it (sources are listed on the Journey page /
-  README). Do not broaden the site to other diets - this was a deliberate decision.
+- Framework is **Low-FODMAP (Monash University)**. Food entries link to a public
+  Monash University or NHS dietetics reference. Verify the food, preparation and
+  serving before assigning a rating. Use `check` for variable products and recipes.
+  Keep clinical guidance about SIBO distinct from dietary guidance for IBS symptoms.
 - Do **not** rename "**Small** Intestinal Bacterial Overgrowth" - unrelated to the
   yellow pill label, which is now "**Moderate**".
 
 ## Architecture
 Every page loads three scripts, in this order: **`js/data.js` → `js/layout.js` → `js/app.js`**.
 
-- **`js/data.js`** - ALL site content, as plain global arrays/objects (no fetch). This
-  is the file to edit for content changes.
+- **`js/data.js`** - food, recipe and other shared content as plain global arrays and objects.
+  The Home explainers and Journey FAQ live in their HTML pages.
 - **`js/layout.js`** - injects the shared `<header>` + `<footer>` into every page via
   `insertAdjacentHTML` (no fetch → works offline). The `NAV` array is the **single
   source of truth** for the tab bar. Marks the active tab from `document.body.dataset.page`.
@@ -60,7 +61,7 @@ then the three `<script>` tags.
 ## Pages (7) - file → `data-page` → main container ids
 | File | key | filled containers |
 |---|---|---|
-| `index.html` | `home` | `#glanceEat` `#glanceAvoid` `#principles` (+ static quick-links) |
+| `index.html` | `home` | SIBO and low-FODMAP explainers, Food List lookup, `#glanceEat` `#glanceModerate` `#glanceAvoid` `#principles` `#homeRecipes` |
 | `foods.html` | `foods` | `#catFilters` `#foodSearch` `#resultCount` `#foodGrid` `#noResults` |
 | `swaps.html` | `swaps` | `#swapGrid` |
 | `meals.html` | `meals` | `#weekPlan` (7-day plan; a horizontal scroll strip - see note below) |
@@ -79,8 +80,9 @@ starts at the left (Monday).
 ## Content model (all globals live in `js/data.js`)
 ```
 FOOD_CATEGORIES = [ { id, label, icon } ]                  // food-list filter chips; id matches FOODS.cat
-FOODS           = [ { name, cat, status, note, instead? } ]// status "green"|"yellow"|"red" => Enjoy|Moderate|Avoid
-CHEAT_SHEET     = { eat:[{group,items}], avoid:[...] }        // Home "at a glance"
+FOODS           = [ { name, cat, status, note, source, instead?, aliases? } ]
+FOOD_SOURCES    = { key: { name, label, url } }             // public references for food notes
+CHEAT_SHEET     = { eat:[{group,items}], moderate:[foodName], avoid:[...] }
 PRINCIPLES      = [ { icon, title, body } ]                 // Home golden rules
 SWAPS           = [ { icon, avoid, avoidWhy, eat, eatHow } ]
 WEEK_PLAN       = [ { day, meals:[ { slot, icon, title, detail } ] } ]   // 7 days × 4 meals
@@ -98,6 +100,7 @@ TIPS, SOURCES   = ...                                        // Journey page
   at the same index. Recipe cards/modal are keyed by each recipe's **original index**, so
   filtering does not break the modal lookup.
 - `RECIPES[].meal` must be a `RECIPE_CATS` id. `FOODS[].cat` must be a `FOOD_CATEGORIES` id.
+- `FOODS[].status` is `green`, `yellow`, `red` or `check`. `FOODS[].source` must be a `FOOD_SOURCES` key.
 
 ## Imagery (recipe photos, icons, logo)
 - All images are **pre-generated locally with GPT Image 2** (OpenAI's model, accessed via

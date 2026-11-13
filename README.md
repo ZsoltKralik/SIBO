@@ -1,14 +1,11 @@
 # 🍃 SIBO Plate
 
-A free, expertly-researched, **multi-page static** guide to eating well with **SIBO**
-(Small Intestinal Bacterial Overgrowth), built on the **Low-FODMAP framework**.
-Runs locally or publishes free to the web.
+A free, **multi-page static** guide that explains **SIBO** (small intestinal bacterial
+overgrowth) and how the **low-FODMAP diet** is used for digestive symptoms.
 
-Instead of a flat list of "can't eat" foods, it tells you **what to eat instead** -
-a searchable database of **300+ foods** (including popular & fast-food items like
-McDonald's, cola, KFC and apple pie), grab-and-go snacks, a 7-day meal plan, real recipes,
-and an "order-this-not-that" guide for eating out. Trigger foods show a quick
-**"try instead"** alternative so you're never left guessing.
+The site includes a searchable Food List, portion notes, suggested swaps, recipes, a
+seven-day sample meal plan and a guide to eating out. Restaurant and packaged entries
+with variable ingredients use **Check details**.
 
 > ⚠️ **Educational guidance, not medical advice.** See the [disclaimer](#️-important-disclaimer).
 
@@ -22,7 +19,7 @@ and an "order-this-not-that" guide for eating out. Trigger foods show a quick
 - [How it works (architecture)](#️-how-it-works-architecture)
 - [Editing the content](#️-editing-the-content)
 - [Adding a new page / tab](#-adding-a-new-page--tab)
-- [Publishing (Cloudflare Pages / GitHub Pages)](#-publishing)
+- [Publishing on Cloudflare](#-publishing)
 - [Methodology & sources](#-methodology--sources)
 - [Roadmap / parked ideas](#️-roadmap--parked-ideas)
 - [Disclaimer](#️-important-disclaimer)
@@ -38,11 +35,11 @@ Open `index.html` (the Home page) and use the top tabs to move between pages.
 (Chrome, Edge, Firefox). Every page works straight from `file://`.
 
 **Option 2 - Run a tiny local server (recommended):**
-```bash
-cd C:\CLAUDE\SIBO
-python -m http.server 8000      # then visit http://localhost:8000
-# or:  npx serve .
+```sh
+python -m http.server 8000 --bind 127.0.0.1
 ```
+
+Run the command from the repository and open [localhost:8000](http://localhost:8000/).
 
 ---
 
@@ -52,13 +49,13 @@ Each tab is its own page.
 
 | Tab / page | What it gives you |
 |---|---|
-| **Home** (`index.html`) | The whole diet at a glance - a concise What is SIBO? explainer and illustration, eat/avoid cheat sheet, four golden rules, quick links |
-| **Food List** (`foods.html`) | Searchable, filterable database of 300+ foods (incl. a **Snacks** category) with 🟢 enjoy / 🟡 moderate / 🔴 avoid ratings, portion notes, and "try instead" hints |
-| **Swaps** (`swaps.html`) | "Eat this, not that" cards - Big Mac, pizza, cola, KFC, apple pie, ramen and more |
+| **Home** (`index.html`) | SIBO and low-FODMAP explainers, food lookup, a three-rating quick reference and links to recipes and meal planning |
+| **Food List** (`foods.html`) | Searchable, filterable food entries with Enjoy, Moderate, Avoid and Check details labels, portion notes, sources and suggested alternatives |
+| **Swaps** (`swaps.html`) | Ingredient and preparation alternatives for familiar foods and meals |
 | **A Week's Food** (`meals.html`) | A full 7-day Low-FODMAP meal plan (breakfast / lunch / dinner / snack each day) shown as a **horizontal scroll strip** you swipe or scroll left-to-right through the week (always starting on Monday), mostly drawn from the recipes |
-| **Recipes** (`recipes.html`) | 78 gut-friendly recipes across 8 categories (basics, breakfast, mains, soups, salads, snacks, sweets, drinks), filterable by type |
+| **Recipes** (`recipes.html`) | 90 recipes across 8 categories (basics, breakfast, mains, soups, salads, snacks, sweets, drinks), filterable by type |
 | **Eating Out** (`eating-out.html`) | What to order / skip across 21 cuisines (Japanese, Vietnamese, café, seafood, Brazilian, French, Korean, pub, bakery and more) |
-| **The Journey** (`journey.html`) | The three Low-FODMAP phases (elimination, reintroduction, personalisation), always-visible FAQ cards, tips, sources |
+| **The Journey** (`journey.html`) | The three low-FODMAP phases (restriction, reintroduction and personalisation), FAQ, tips and sources |
 
 Features: a fresh-green, modern-wellbeing design with a self-hosted font, light/dark
 mode, live search & filtering, a recipe modal, responsive layout, printable, a concise glossary for common FODMAP terms on applicable content pages, and
@@ -68,11 +65,14 @@ mode, live search & filtering, a recipe modal, responsive layout, printable, a c
 
 ## Recent changes
 
-- Home includes a short, educational "What is SIBO?" introduction with the selected local illustration at `assets/img/illustrations/sibo-overgrowth.webp`.
+- Faint diagonal lines fade towards the centre of the page in light and dark mode. The pattern uses CSS gradients and is disabled in print and forced colours.
+- Home opens with short SIBO and low-FODMAP explainers, then the lookup. Enjoy, Moderate and Avoid use subtle green, orange and red backgrounds.
+- The Food List has 379 entries with public Monash University or NHS references. Search supports selected alternate names.
+- Food and recipe category filters announce the selected state and use higher contrast colours.
 - Food, swap, meal-plan and recipe quantities use metric measurements (grams or millilitres) and Celsius temperatures where a quantity or temperature is stated.
 - Common terms such as FODMAP, GOS, HFCS, polyols, sorbitol, fructans and mannitol offer concise hover and keyboard-focus explanations on applicable content pages.
 - Glossary popups are intentionally disabled on Home and inside The Journey FAQ and sources sections, where they interrupt reading.
-- The Journey FAQ is presented as four always-visible answer cards rather than expandable disclosures.
+- The Journey includes a five-question FAQ.
 
 ## 📁 Project structure
 
@@ -86,7 +86,8 @@ SIBO/
 ├── eating-out.html    # Eating out by cuisine
 ├── journey.html       # The 3 phases, FAQ, tips, sources
 ├── css/
-│   └── styles.css     # All styling + light/dark green "modern-wellbeing" theming
+│   ├── styles.css     # Shared layout, theme and subtle page background
+│   └── home.css       # Home layout and hero styling
 ├── js/
 │   ├── data.js        # ALL content lives here (foods, swaps, recipes, ...) - edit this
 │   ├── layout.js      # Shared header/footer, active tab, theme, mobile nav, back-to-top
@@ -99,7 +100,8 @@ SIBO/
 │   ├── image_manifest.json  # what to generate (slugs + prompts)
 │   └── README.md            # how to run it
 ├── .env.example       # Copy to .env (git-ignored) for the image-generator API key
-├── .nojekyll          # Lets GitHub Pages serve the files as-is
+├── .assetsignore     # Public asset allowlist for Cloudflare
+├── wrangler.jsonc    # Cloudflare Worker configuration
 └── README.md
 ```
 
@@ -138,23 +140,25 @@ unchanged from `file://`, a project subpath (e.g. `.../SIBO/`), or a domain root
 
 ## ✏️ Editing the content
 
-**Everything users read lives in [`js/data.js`](js/data.js).** Edit the arrays and refresh -
-no build. The main shapes:
+Edit the food, recipe and other shared data in [`js/data.js`](js/data.js) and refresh the page.
+The homepage explainers and Journey FAQ are in `index.html` and `journey.html`.
+The main data shapes are:
 
 ```js
-// Food list. status is "green" (enjoy) | "yellow" (moderate) | "red" (avoid).
-// `instead` is optional and shows a "try instead" hint (used mainly on red items).
+// Food list. status is "green" (enjoy), "yellow" (moderate), "red" (avoid)
+// or "check" (product or preparation varies).
+// `source` points to FOOD_SOURCES. `aliases` and `instead` are optional.
 FOODS = [
   { name: "Steak (plain grilled)", cat: "popular", status: "green",
-    note: "Just meat, salt & pepper = zero FODMAPs." },
-  { name: "Cola / soft drinks", cat: "drink", status: "red",
-    note: "Monash found cola high in fructans.", instead: "Soda water, lemonade or tea" },
+    note: "Plain steak is low FODMAP. Ask for sauces and marinades on the side.", source: "foodList" },
+  { name: "Cola / soft drinks", cat: "drink", status: "check",
+    note: "Check the exact formulation.", source: "labels" },
 ];
 
 FOOD_CATEGORIES = [ { id: "popular", label: "Popular & Fast Food", icon: "🍟" }, ... ];
 //                    └ a food's `cat` must match one of these `id`s
 
-CHEAT_SHEET = { eat: [ { group, items } ], avoid: [ { group, items } ] };   // Home panels
+CHEAT_SHEET = { eat: [ { group, items } ], moderate: [foodName], avoid: [ { group, items } ] };
 PRINCIPLES  = [ { icon, title, body } ];                                    // Home golden rules
 SWAPS       = [ { icon, avoid, avoidWhy, eat, eatHow } ];                    // Swaps page
 WEEK_PLAN   = [ { day, meals: [ { slot, icon, title, detail } ] } ];         // A Week's Food (7 days)
@@ -172,8 +176,9 @@ TIPS        = [ { icon, title, body } ];                                     // 
 SOURCES     = [ { name, url } ];                                             // Journey
 ```
 
-To **add a food**: append an object to `FOODS` with a `cat` that matches a category `id`.
-The hero "300+" stat, the result counts, and all filters update automatically.
+To **add a food**, give it a category ID and a public reference in `FOOD_SOURCES`.
+State the tested preparation and use grams or millilitres for serving examples.
+The homepage count and filters update automatically.
 
 ### Measurement and glossary conventions
 
@@ -199,33 +204,33 @@ The header/footer, active-tab highlight, theme and back-to-top all come for free
 
 ## 🌍 Publishing
 
-All paths are relative, so the site hosts as-is anywhere. Two free options:
+The production site is [sibo.zsolt-kralik.workers.dev](https://sibo.zsolt-kralik.workers.dev/).
+The `sibo` Cloudflare Worker deploys from `main` on GitHub using [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/).
+The site has no build step. [`wrangler.jsonc`](wrangler.jsonc) points at the repository root, and
+[`.assetsignore`](.assetsignore) allows the seven HTML pages, CSS, JS, fonts and public WebP assets.
+Add a rule there when introducing a new public file type or top-level page.
 
-### Cloudflare Pages (planned)
-1. Cloudflare dashboard → **Workers & Pages → Create → Pages → Connect to Git** → pick
-   the `SIBO` repo.
-2. Build settings: **Framework preset = None**, **Build command = *(leave empty)***,
-   **Build output directory = `/`**. Deploy.
-3. Every push to `main` auto-deploys. Add a **custom domain** under the project's
-   *Custom domains* tab - Cloudflare handles DNS + HTTPS automatically.
+Before pushing, verify the seven pages locally in both themes and at desktop and mobile widths.
+Check the keyboard controls, food lookup, recipe dialog and direct file mode. Verify that project
+files and local drafts return 404 in the Worker preview. After pushing, check `Workers Builds: sibo`
+on the GitHub commit and open the live site to confirm it serves the new version.
 
-### GitHub Pages (alternative)
-Repo **Settings → Pages → Source: "Deploy from a branch" → `main` / `/ (root)`**.
-Live at `https://zsoltkralik.github.io/SIBO/` after ~1 minute. (`.nojekyll` is already
-included so the files are served as-is.)
+The November 2026 release was checked at 320, 390, 768 and 1440 pixels. The review covered
+keyboard navigation, filters, the recipe dialog, offline use, print and forced colours.
+Automated axe checks reported no WCAG A or AA violations on the seven pages in either theme.
 
 ---
 
 ## 📚 Methodology & sources
 
-Ratings follow the **Low-FODMAP framework**, primarily **Monash University's** lab-tested
-food data - the most evidence-based elimination approach for SIBO/IBS. Whole-food ratings
-and portion thresholds reflect Monash "green-light" servings. **Branded / fast-food** items
-are rated from published specialist IBS/SIBO dietitian guidance (recipes vary by country, so
-they're a starting point, not a guarantee). Ratings reflect current evidence - e.g. Monash's
-finding that **regular cola *and* Coke Zero are high-FODMAP** (fructans).
+The Food List uses public references from Monash University and NHS dietetics teams.
+Ratings describe the first phase of the diet. Published amounts are examples for the stated
+preparation, and products with variable formulations use **Check details**.
+The [Monash FODMAP Food Guide](https://www.monashfodmap.com/ibs-central/i-have-ibs/get-the-app/)
+provides broader coverage and current tested servings.
 
-Full source links are listed on the site's **The Journey** page and in `SOURCES` in
+The Journey lists the food references alongside the American Gastroenterological Association
+and American College of Gastroenterology guidance. The food ratings and source links live in
 [`js/data.js`](js/data.js).
 
 ---
@@ -248,7 +253,7 @@ Not built yet - candidates for future work (owner will prioritise):
 
 ## ⚕️ Important disclaimer
 
-This site is **educational guidance, not medical advice**. SIBO is a medical condition and
-food tolerance is highly individual. The strict elimination phase is meant to be
-**temporary** (typically 2-6 weeks) and followed by structured reintroduction. Always work
-with your doctor or a registered dietitian.
+This site offers educational guidance. A clinician evaluates and treats SIBO. A low-FODMAP
+diet is best studied for IBS symptoms and begins with a temporary restriction phase, followed
+by reintroduction and personalisation. Discuss whether it fits your care with a doctor or
+registered dietitian.

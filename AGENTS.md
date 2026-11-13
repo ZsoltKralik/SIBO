@@ -10,6 +10,7 @@ Quick orientation:
 - Images are **pre-generated locally** (GPT Image 2 via the Leonardo API) and committed
   under `assets/img/`; the site only references files and falls back to emoji. See
   [`tools/README.md`](tools/README.md).
-- **Never commit `.env`.** Status: work in progress, not launched. Keep `main` synced.
+- **Never commit `.env`.** Production is deployed by Cloudflare Workers Builds from
+  `main`. Keep `main` synced and follow the release checks in [`README.md`](README.md#-publishing).
 
 Human-facing docs: [`README.md`](README.md).
