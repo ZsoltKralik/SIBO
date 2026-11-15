@@ -9,7 +9,7 @@
   const $  = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
   const byId = (id) => document.getElementById(id);
-  const STATUS_LABEL = { green: "Enjoy", yellow: "Moderate", red: "Avoid", check: "Check details" };
+  const STATUS_LABEL = { green: "Enjoy", yellow: "Moderate", red: "Avoid" };
 
   function selectFilterButton(buttons, activeButton) {
     buttons.forEach(button => {
@@ -27,7 +27,7 @@
     POLYOLS: "Sugar alcohols that can be poorly absorbed and ferment in the gut. Sorbitol and mannitol are common examples.",
     SORBITOL: "A polyol found naturally in some fruit and used as a sweetener. When poorly absorbed, it can draw water into the bowel and cause digestive symptoms.",
     FRUCTANS: "Fermentable chains of fructose found in foods such as wheat, onion and garlic. They are a FODMAP group.",
-    MANNITOL: "A polyol found in foods such as mushrooms and cauliflower, and in some sweeteners. It can be poorly absorbed and trigger digestive symptoms in sensitive people.",
+    MANNITOL: "A polyol found in foods such as button mushrooms and celery, and in some sweeteners. It can be poorly absorbed and trigger digestive symptoms in sensitive people.",
     SIBO: "Small Intestinal Bacterial Overgrowth - too many bacteria in the small intestine, often linked with bloating and changed bowel habits.",
     IBS: "Irritable Bowel Syndrome - a gut-brain condition that can overlap with SIBO symptoms."
   };

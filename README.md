@@ -4,8 +4,7 @@ A free, **multi-page static** guide that explains **SIBO** (small intestinal bac
 overgrowth) and how the **low-FODMAP diet** is used for digestive symptoms.
 
 The site includes a searchable Food List, portion notes, suggested swaps, recipes, a
-seven-day sample meal plan and a guide to eating out. Restaurant and packaged entries
-with variable ingredients use **Check details**.
+seven-day sample meal plan and a guide to eating out.
 
 > ⚠️ **Educational guidance, not medical advice.** See the [disclaimer](#️-important-disclaimer).
 
@@ -50,7 +49,7 @@ Each tab is its own page.
 | Tab / page | What it gives you |
 |---|---|
 | **Home** (`index.html`) | SIBO and low-FODMAP explainers, food lookup, a three-rating quick reference and links to recipes and meal planning |
-| **Food List** (`foods.html`) | Searchable, filterable food entries with Enjoy, Moderate, Avoid and Check details labels, portion notes, sources and suggested alternatives |
+| **Food List** (`foods.html`) | Searchable food entries with Enjoy, Moderate and Avoid ratings, portion notes, sources and suggested alternatives |
 | **Swaps** (`swaps.html`) | Ingredient and preparation alternatives for familiar foods and meals |
 | **A Week's Food** (`meals.html`) | A full 7-day Low-FODMAP meal plan (breakfast / lunch / dinner / snack each day) shown as a **horizontal scroll strip** you swipe or scroll left-to-right through the week (always starting on Monday), mostly drawn from the recipes |
 | **Recipes** (`recipes.html`) | 90 recipes across 8 categories (basics, breakfast, mains, soups, salads, snacks, sweets, drinks), filterable by type |
@@ -67,7 +66,7 @@ mode, live search & filtering, a recipe modal, responsive layout, printable, a c
 
 - Faint diagonal lines fade towards the centre of the page in light and dark mode. The pattern uses CSS gradients and is disabled in print and forced colours.
 - Home opens with short SIBO and low-FODMAP explainers, then the lookup. Enjoy, Moderate and Avoid use subtle green, orange and red backgrounds.
-- The Food List has 379 entries with public Monash University or NHS references. Search supports selected alternate names.
+- The November 15 food audit reviewed 42 unrated entries and updated foods covered by Monash's published retesting. The revised Food List has 356 entries, each with an Enjoy, Moderate or Avoid rating and a public Monash University or NHS reference.
 - Food and recipe category filters announce the selected state and use higher contrast colours.
 - Food, swap, meal-plan and recipe quantities use metric measurements (grams or millilitres) and Celsius temperatures where a quantity or temperature is stated.
 - Common terms such as FODMAP, GOS, HFCS, polyols, sorbitol, fructans and mannitol offer concise hover and keyboard-focus explanations on applicable content pages.
@@ -145,14 +144,13 @@ The homepage explainers and Journey FAQ are in `index.html` and `journey.html`.
 The main data shapes are:
 
 ```js
-// Food list. status is "green" (enjoy), "yellow" (moderate), "red" (avoid)
-// or "check" (product or preparation varies).
+// Food list. status is "green" (enjoy), "yellow" (moderate) or "red" (avoid).
 // `source` points to FOOD_SOURCES. `aliases` and `instead` are optional.
 FOODS = [
   { name: "Steak (plain grilled)", cat: "popular", status: "green",
     note: "Plain steak is low FODMAP. Ask for sauces and marinades on the side.", source: "foodList" },
-  { name: "Cola / soft drinks", cat: "drink", status: "check",
-    note: "Check the exact formulation.", source: "labels" },
+  { name: "Canned chickpeas", cat: "protein", status: "yellow",
+    note: "Monash lists 42 g drained as a low-FODMAP serving.", source: "legumes" },
 ];
 
 FOOD_CATEGORIES = [ { id: "popular", label: "Popular & Fast Food", icon: "🍟" }, ... ];
@@ -224,8 +222,10 @@ Automated axe checks reported no WCAG A or AA violations on the seven pages in e
 ## 📚 Methodology & sources
 
 The Food List uses public references from Monash University and NHS dietetics teams.
-Ratings describe the first phase of the diet. Published amounts are examples for the stated
-preparation, and products with variable formulations use **Check details**.
+Ratings describe the first phase of the diet. Enjoy covers lower-FODMAP choices at the stated
+serving. Moderate signals a smaller portion. Avoid covers higher-FODMAP choices in the form
+listed. Published amounts are examples. For prepared foods, use a specific formulation or
+recipe with a published reference. Omit entries when the source does not support a rating.
 The [Monash FODMAP Food Guide](https://www.monashfodmap.com/ibs-central/i-have-ibs/get-the-app/)
 provides broader coverage and current tested servings.
 

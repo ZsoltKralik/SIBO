@@ -127,7 +127,6 @@ em { font-style: italic; }
 .s-green  { --rating-color: var(--green);  --rating-bg: var(--green-bg);  --rating-ink: var(--green-ink); }
 .s-yellow { --rating-color: var(--orange); --rating-bg: var(--orange-bg); --rating-ink: var(--orange-ink); }
 .s-red    { --rating-color: var(--red);    --rating-bg: var(--red-bg);    --rating-ink: var(--red-ink); }
-.s-check  { --rating-color: var(--ink-faint); --rating-bg: var(--surface-2); --rating-ink: var(--ink-soft); }
 .rating-surface {
   --rating-border: color-mix(in srgb, var(--rating-color) 24%, var(--surface));
   background: var(--surface);

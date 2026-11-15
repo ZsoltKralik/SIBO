@@ -28,7 +28,8 @@ restrictions).
   is committed.
 - Framework is **Low-FODMAP (Monash University)**. Food entries link to a public
   Monash University or NHS dietetics reference. Verify the food, preparation and
-  serving before assigning a rating. Use `check` for variable products and recipes.
+  serving before assigning a rating. List a specific preparation or tested product
+  when a rating depends on the formulation. Omit entries without a supported rating.
   Keep clinical guidance about SIBO distinct from dietary guidance for IBS symptoms.
 - Do **not** rename "**Small** Intestinal Bacterial Overgrowth" - unrelated to the
   yellow pill label, which is now "**Moderate**".
@@ -100,7 +101,7 @@ TIPS, SOURCES   = ...                                        // Journey page
   at the same index. Recipe cards/modal are keyed by each recipe's **original index**, so
   filtering does not break the modal lookup.
 - `RECIPES[].meal` must be a `RECIPE_CATS` id. `FOODS[].cat` must be a `FOOD_CATEGORIES` id.
-- `FOODS[].status` is `green`, `yellow`, `red` or `check`. `FOODS[].source` must be a `FOOD_SOURCES` key.
+- `FOODS[].status` is `green`, `yellow` or `red`. `FOODS[].source` must be a `FOOD_SOURCES` key.
 
 ## Imagery (recipe photos, icons, logo)
 - All images are **pre-generated locally with GPT Image 2** (OpenAI's model, accessed via

@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Search a low-FODMAP food guide with serving notes, product checks, alternatives and links to Monash University and NHS references." />
+  <meta name="description" content="Search a low-FODMAP food guide with portion notes, alternatives and links to Monash University and NHS references." />
   <title>Food List · SIBO Plate</title>
 
   <link rel="preload" href="fonts/nunito-sans.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="css/styles.css?v=20261113-4" />
+  <link rel="stylesheet" href="css/styles.css?v=20261115-1" />
   <link rel="icon" href="assets/img/logo-v2.webp" />
 </head>
 <body data-page="foods">
@@ -28,21 +28,20 @@
           <button class="chip chip-status s-green" type="button" data-status="green" aria-pressed="false"><span class="dot" aria-hidden="true"></span> Enjoy</button>
           <button class="chip chip-status s-yellow" type="button" data-status="yellow" aria-pressed="false"><span class="dot" aria-hidden="true"></span> Moderate</button>
           <button class="chip chip-status s-red" type="button" data-status="red" aria-pressed="false"><span class="dot" aria-hidden="true"></span> Avoid</button>
-          <button class="chip chip-status s-check" type="button" data-status="check" aria-pressed="false"><span class="dot" aria-hidden="true"></span> Check details</button>
         </div>
       </div>
 
       <div id="catFilters" class="cat-filters" role="group" aria-label="Filter by category"></div>
 
-      <p class="food-guide-note">Servings, preparation and ingredients can change a rating. <strong>Check details</strong> means the product or recipe varies. For foods or portions beyond this guide, see the <a href="https://www.monashfodmap.com/ibs-central/i-have-ibs/get-the-app/" target="_blank" rel="noopener noreferrer">Monash FODMAP Food Guide</a>.</p>
+      <p class="food-guide-note"><strong>Enjoy</strong> marks lower-FODMAP choices. <strong>Moderate</strong> calls for a smaller portion. <strong>Avoid</strong> marks higher-FODMAP choices for this phase. Use the preparation and serving notes on each card. See the <a href="https://www.monashfodmap.com/ibs-central/i-have-ibs/get-the-app/" target="_blank" rel="noopener noreferrer">Monash FODMAP Food Guide</a> for other foods and servings.</p>
       <p id="resultCount" class="result-count" aria-live="polite"></p>
       <div id="foodGrid" class="food-grid"></div>
       <p id="noResults" class="no-results" hidden>Try another name or clear a filter. For other foods and tested servings, consult the <a href="https://www.monashfodmap.com/ibs-central/i-have-ibs/get-the-app/" target="_blank" rel="noopener noreferrer">Monash FODMAP Food Guide</a>.</p>
     </section>
   </main>
 
-  <script src="js/data.js?v=20261113-3"></script>
+  <script src="js/data.js?v=20261115-1"></script>
   <script src="js/layout.js?v=20261113-1"></script>
-  <script src="js/app.js?v=20261113-4"></script>
+  <script src="js/app.js?v=20261115-1"></script>
 </body>
 </html>
