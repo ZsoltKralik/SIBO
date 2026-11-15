@@ -16,6 +16,7 @@
 /assets/img/**
 !/assets/img/**/
 !/assets/img/**/*.webp
+!/assets/img/sibo-paper-sprout-share.jpg
 /assets/img/illustrations/*
 !/assets/img/illustrations/sibo-overgrowth.webp
 .env*
