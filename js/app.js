@@ -256,7 +256,7 @@
         .filter(({food, searchNames}) =>
           (state.status === "all" || food.status === state.status) &&
           (state.cat === "all" || food.cat === state.cat) &&
-          searchNames.some(name => name.includes(query)))
+          searchNames.some(name => name.startsWith(query) || name.includes(" " + query)))
         .map(({food}) => food);
       foodGrid.innerHTML = list.map(foodCard).join("");
       annotateAbbreviations(foodGrid);

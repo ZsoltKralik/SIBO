@@ -177,6 +177,7 @@ SOURCES     = [ { name, url } ];                                             // 
 To **add a food**, give it a category ID and a public reference in `FOOD_SOURCES`.
 State the tested preparation and use grams or millilitres for serving examples.
 The homepage count and filters update automatically.
+Search matches from the start of a word in the food name or an alternate name.
 
 ### Measurement and glossary conventions
 
