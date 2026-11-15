@@ -26,9 +26,10 @@ restrictions).
   works from root or any subpath. Never use leading-slash absolute URLs.
 - **`.env` (the real API key) is git-ignored - never commit it.** Only `.env.example`
   is committed.
-- Framework is **Low-FODMAP (Monash University)**. Food entries link to a public
-  Monash University or NHS dietetics reference. Verify the food, preparation and
-  serving before assigning a rating. List a specific preparation or tested product
+- Framework is **Low-FODMAP (Monash University)**. Food entries record a public
+  Monash University or NHS dietetics reference. The Journey displays the references.
+  Verify the food, preparation and serving before assigning a rating.
+  List a specific preparation or tested product
   when a rating depends on the formulation. Omit entries without a supported rating.
   Keep clinical guidance about SIBO distinct from dietary guidance for IBS symptoms.
 - Do **not** rename "**Small** Intestinal Bacterial Overgrowth" - unrelated to the
@@ -82,7 +83,7 @@ starts at the left (Monday).
 ```
 FOOD_CATEGORIES = [ { id, label, icon } ]                  // food-list filter chips; id matches FOODS.cat
 FOODS           = [ { name, cat, status, note, source, instead?, aliases? } ]
-FOOD_SOURCES    = { key: { name, label, url } }             // public references for food notes
+FOOD_SOURCES    = { key: { name, url } }                    // public references listed on The Journey
 CHEAT_SHEET     = { eat:[{group,items}], moderate:[foodName], avoid:[...] }
 PRINCIPLES      = [ { icon, title, body } ]                 // Home golden rules
 SWAPS           = [ { icon, avoid, avoidWhy, eat, eatHow } ]

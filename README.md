@@ -49,7 +49,7 @@ Each tab is its own page.
 | Tab / page | What it gives you |
 |---|---|
 | **Home** (`index.html`) | SIBO and low-FODMAP explainers, food lookup, a three-rating quick reference and links to recipes and meal planning |
-| **Food List** (`foods.html`) | Searchable food entries with Enjoy, Moderate and Avoid ratings, portion notes, sources and suggested alternatives |
+| **Food List** (`foods.html`) | Searchable food entries with Enjoy, Moderate and Avoid ratings, portion notes and suggested alternatives |
 | **Swaps** (`swaps.html`) | Ingredient and preparation alternatives for familiar foods and meals |
 | **A Week's Food** (`meals.html`) | A full 7-day Low-FODMAP meal plan (breakfast / lunch / dinner / snack each day) shown as a **horizontal scroll strip** you swipe or scroll left-to-right through the week (always starting on Monday), mostly drawn from the recipes |
 | **Recipes** (`recipes.html`) | 90 recipes across 8 categories (basics, breakfast, mains, soups, salads, snacks, sweets, drinks), filterable by type |
@@ -230,9 +230,9 @@ recipe with a published reference. Omit entries when the source does not support
 The [Monash FODMAP Food Guide](https://www.monashfodmap.com/ibs-central/i-have-ibs/get-the-app/)
 provides broader coverage and current tested servings.
 
-The Journey lists the food references alongside the American Gastroenterological Association
-and American College of Gastroenterology guidance. The food ratings and source links live in
-[`js/data.js`](js/data.js).
+The Journey's Sources section lists the food references alongside the American Gastroenterological
+Association and American College of Gastroenterology guidance. Each food record stores its
+reference in [`js/data.js`](js/data.js).
 
 ---
 

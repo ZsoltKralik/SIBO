@@ -283,9 +283,8 @@ em { font-style: italic; }
 .food-name { font-weight: 700; font-size: 1rem; color: var(--ink); overflow-wrap: anywhere; }
 .food-badge { flex: none; font-size: .66rem; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; padding: 3px 9px; border-radius: 999px; margin-top: 2px; background: var(--rating-bg); color: var(--rating-ink); }
 .food-guide-note { margin: 0 0 14px; padding: 11px 14px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface); color: var(--ink-soft); font-size: .87rem; }
-.food-guide-note a, .food-source, .no-results a { font-weight: 750; text-decoration: underline; text-underline-offset: .18em; }
+.food-guide-note a, .no-results a { font-weight: 750; text-decoration: underline; text-underline-offset: .18em; }
 .food-note { font-size: .85rem; color: var(--ink-soft); }
-.food-source { display: inline-flex; align-items: center; gap: 4px; margin-top: 7px; font-size: .76rem; }
 .food-instead { margin-top: 9px; font-size: .82rem; color: var(--rating-ink); border-radius: 8px; padding: 6px 10px; font-weight: 600; }
 .food-instead b { font-weight: 800; }
 .no-results { text-align: center; padding: clamp(20px, 4vw, 44px); color: var(--ink-soft); font-size: 1rem; }

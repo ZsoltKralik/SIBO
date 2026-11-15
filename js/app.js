@@ -47,7 +47,7 @@
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
       acceptNode(node) {
         const parent = node.parentElement;
-        if (!parent || skipTags.has(parent.tagName) || parent.closest(".abbr-term, .faq-extra, .food-source, #sources")) return NodeFilter.FILTER_REJECT;
+        if (!parent || skipTags.has(parent.tagName) || parent.closest(".abbr-term, .faq-extra, #sources")) return NodeFilter.FILTER_REJECT;
         ABBR_PATTERN.lastIndex = 0;
         return ABBR_PATTERN.test(node.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
       }
@@ -231,9 +231,6 @@
     function foodCard(f) {
       const instead = f.instead
         ? `<div class="food-instead rating-surface s-green">→ try instead: <b>${f.instead}</b></div>` : "";
-      const source = FOOD_SOURCES[f.source];
-      const sourceLink = source
-        ? `<a class="food-source" href="${source.url}" aria-label="${source.name}" target="_blank" rel="noopener noreferrer">${source.label} <span aria-hidden="true">↗</span></a>` : "";
       return `
         <article class="food-card rating-surface s-${f.status}">
           <div class="food-card-top">
@@ -242,7 +239,6 @@
           </div>
           <p class="food-note">${f.note}</p>
           ${instead}
-          ${sourceLink}
         </article>`;
     }
 
