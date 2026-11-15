@@ -426,6 +426,16 @@ em { font-style: italic; }
 .tip-card p { font-size: .9rem; color: var(--ink-soft); }
 
 /* ----------------------------- Sources ----------------------------- */
+.sources-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-block-size: 44px;
+  margin-block-start: 8px;
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
 .source-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); gap: 11px; }
 .source-list li a { display: flex; gap: 10px; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 15px 17px; color: var(--ink); font-size: .9rem; font-weight: 600; box-shadow: var(--shadow-sm); transition: border-color .2s, transform .15s; }
 .source-list li a:hover { border-color: var(--accent); transform: translateX(3px); text-decoration: none; }
@@ -483,7 +493,7 @@ em { font-style: italic; }
 
 /* ----------------------------- Print ----------------------------- */
 @media print {
-  .site-header, .skip-link, .header-actions, .explorer-controls, .cat-filters, .nav-toggle, .site-footer, .modal { display: none !important; }
+  .site-header, .skip-link, .header-actions, .explorer-controls, .cat-filters, .nav-toggle, .site-footer, .modal, .sources-jump { display: none !important; }
   body { background: #fff; color: #000; }
   .section, .section-alt { background: #fff; page-break-inside: avoid; }
   .card, .food-card, .swap-card, .cuisine-card, .glance-panel, .phase-card { box-shadow: none; border: 1px solid #ccc; }

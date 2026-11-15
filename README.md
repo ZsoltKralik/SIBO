@@ -54,7 +54,7 @@ Each tab is its own page.
 | **A Week's Food** (`meals.html`) | A full 7-day Low-FODMAP meal plan (breakfast / lunch / dinner / snack each day) shown as a **horizontal scroll strip** you swipe or scroll left-to-right through the week (always starting on Monday), mostly drawn from the recipes |
 | **Recipes** (`recipes.html`) | 90 recipes across 8 categories (basics, breakfast, mains, soups, salads, snacks, sweets, drinks), filterable by type |
 | **Eating Out** (`eating-out.html`) | What to order / skip across 21 cuisines (Japanese, Vietnamese, café, seafood, Brazilian, French, Korean, pub, bakery and more) |
-| **The Journey** (`journey.html`) | The three low-FODMAP phases (restriction, reintroduction and personalisation), FAQ, tips and sources |
+| **The Journey** (`journey.html`) | The three low-FODMAP phases, FAQ, tips and a shortcut to the full Sources section |
 
 Features: a fresh-green, modern-wellbeing design with a self-hosted font, light/dark
 mode, live search & filtering, a recipe modal, responsive layout, printable, a concise glossary for common FODMAP terms on applicable content pages, and
