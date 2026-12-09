@@ -7,10 +7,20 @@
   <title>The Journey · SIBO Plate</title>
 
   <link rel="preload" href="fonts/nunito-sans.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="css/styles.css?v=20261115-4" />
+  <link rel="stylesheet" href="css/styles.css?v=20261209-1" />
   <link rel="icon" href="assets/img/logo-v2.webp" />
 </head>
 <body data-page="journey">
+  <script>
+    document.body.classList.add("loading");
+    document.addEventListener("DOMContentLoaded", () => document.body.classList.remove("loading"));
+  </script>
+  <nav class="basic-nav" aria-label="Primary">
+    <a href="index.html">Home</a><a href="foods.html">Food List</a><a href="swaps.html">Swaps</a>
+    <a href="meals.html">A Week's Food</a><a href="recipes.html">Recipes</a>
+    <a href="eating-out.html">Eating Out</a><a href="journey.html">The Journey</a>
+  </nav>
+  <p class="load-notice" role="status">Some features are unavailable. Enable JavaScript and <a href="">reload this page</a>. If you are offline, keep the js folder alongside the HTML files.</p>
   <main>
 
     <!-- ============================ THE JOURNEY (PHASES) ============================ -->
@@ -20,6 +30,7 @@
         <p class="section-sub">The food ratings in this guide apply to the first phase. The full process helps you work out which foods and portions you can bring back.</p>
         <a class="sources-jump" href="#sources">Jump to sources <span aria-hidden="true">↓</span></a>
       </div>
+      <p class="load-progress" role="status">Loading the three phases...</p>
       <div id="phaseTrack" class="phase-track"></div>
 
       <div class="faq-extra">
@@ -67,8 +78,8 @@
 
   </main>
 
-  <script src="js/data.js?v=20261115-3"></script>
-  <script src="js/layout.js?v=20261113-1"></script>
-  <script src="js/app.js?v=20261115-3"></script>
+  <script src="js/data.js?v=20261209-1"></script>
+  <script src="js/layout.js?v=20261209-1"></script>
+  <script src="js/app.js?v=20261209-1"></script>
 </body>
 </html>

@@ -7,7 +7,7 @@
 (function () {
   "use strict";
 
-  /* The tab bar - single source of truth for navigation. */
+  /* The tab bar. Each page also has basic links for use without scripts. */
   const NAV = [
     { href: "index.html",      label: "Home",            page: "home" },
     { href: "foods.html",      label: "Food&nbsp;List",  page: "foods" },
@@ -65,6 +65,7 @@
     </footer>`;
 
   document.body.insertAdjacentHTML("afterbegin", headerHTML);
+  document.querySelector(".basic-nav")?.remove();
   document.body.insertAdjacentHTML("beforeend", footerHTML);
 
   /* --------------------------- THEME TOGGLE --------------------------- */
@@ -95,6 +96,12 @@
   }
   navToggle.addEventListener("click", () => setMenu(!mainNav.classList.contains("open")));
   mobileNav.addEventListener("change", () => setMenu(false));
+  function closeMenuOutside(e) {
+    if (!mainNav.classList.contains("open") || mainNav.contains(e.target) || navToggle.contains(e.target)) return;
+    setMenu(false);
+  }
+  document.addEventListener("focusin", closeMenuOutside);
+  document.addEventListener("pointerdown", closeMenuOutside);
   mainNav.addEventListener("click", (e) => {
     if (e.target.closest("a")) setMenu(false);
   });

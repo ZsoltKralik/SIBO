@@ -6,6 +6,9 @@
 (function () {
   "use strict";
 
+  // Keep the static navigation and recovery notice if the data file failed.
+  if (typeof FOODS === "undefined") return;
+
   const $  = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
   const byId = (id) => document.getElementById(id);
@@ -91,52 +94,76 @@
 
     let activeTerm = null;
 
-    function placeTooltip(term) {
-      const rect = term.getBoundingClientRect();
-      const pad = 12;
-      tooltip.hidden = false;
-      const tipRect = tooltip.getBoundingClientRect();
-      const centered = rect.left + (rect.width / 2) - (tipRect.width / 2);
-      const left = Math.min(window.innerWidth - tipRect.width - pad, Math.max(pad, centered));
-      const top = rect.top > tipRect.height + 18
-        ? rect.top - tipRect.height - 10
-        : rect.bottom + 10;
-      tooltip.style.left = `${left}px`;
-      tooltip.style.top = `${Math.max(pad, top)}px`;
-    }
-
-    function show(term) {
-      activeTerm = term;
-      tooltip.textContent = term.dataset.tooltip || "";
-      term.setAttribute("aria-describedby", tooltip.id);
-      placeTooltip(term);
-      tooltip.classList.add("is-visible");
-    }
-
-    function hide(term) {
-      const current = term || activeTerm;
-      if (current) current.removeAttribute("aria-describedby");
+    function hide() {
+      activeTerm?.removeAttribute("aria-describedby");
       activeTerm = null;
       tooltip.classList.remove("is-visible");
       tooltip.hidden = true;
     }
 
-    document.addEventListener("mouseover", (e) => {
-      const term = e.target.closest(".abbr-term");
-      if (term) show(term);
+    function placeTooltip() {
+      if (!activeTerm) return;
+      const rect = activeTerm.getBoundingClientRect();
+      const panel = activeTerm.closest("#modalBody");
+      const bounds = panel?.getBoundingClientRect();
+      const topEdge = bounds?.top ?? $(".site-header")?.getBoundingClientRect().bottom ?? 0;
+      if (!activeTerm.isConnected || rect.bottom <= topEdge || rect.top >= (bounds?.bottom ?? innerHeight)
+          || rect.right <= 0 || rect.left >= innerWidth) return hide();
+
+      const pad = 12;
+      const tipRect = tooltip.getBoundingClientRect();
+      const centered = rect.left + (rect.width / 2) - (tipRect.width / 2);
+      const below = rect.top < tipRect.height + pad + 10;
+      const top = below ? rect.bottom + 10 : rect.top - tipRect.height - 10;
+      tooltip.classList.toggle("below", below);
+      tooltip.style.left = `${Math.max(pad, Math.min(centered, innerWidth - tipRect.width - pad))}px`;
+      tooltip.style.top = `${Math.max(pad, Math.min(top, innerHeight - tipRect.height - pad))}px`;
+    }
+
+    function show(term) {
+      if (term === activeTerm) return;
+      hide();
+      // Only descendants of the active dialog can appear in its top layer.
+      (term.closest("dialog[open]") || document.body).append(tooltip);
+      activeTerm = term;
+      tooltip.textContent = term.dataset.tooltip || "";
+      term.setAttribute("aria-describedby", tooltip.id);
+      tooltip.hidden = false;
+      tooltip.classList.add("is-visible");
+      placeTooltip();
+    }
+
+    // Opening a dialog under a stationary mouse can fire mouseover. Wait for
+    // actual pointer movement so keyboard users can still close it with Escape.
+    let hoveredTerm = null;
+    document.addEventListener("pointermove", (e) => {
+      if (e.pointerType === "touch" || e.target === hoveredTerm || !e.target.classList.contains("abbr-term")) return;
+      hoveredTerm = e.target;
+      show(hoveredTerm);
     });
     document.addEventListener("mouseout", (e) => {
-      const term = e.target.closest(".abbr-term");
-      if (term && !term.contains(e.relatedTarget)) hide(term);
+      if (e.target === hoveredTerm) hoveredTerm = null;
+      if (!activeTerm || (e.target !== activeTerm && e.target !== tooltip)) return;
+      if (e.relatedTarget !== tooltip && e.relatedTarget !== activeTerm && document.activeElement !== activeTerm) hide();
     });
     document.addEventListener("focusin", (e) => {
       if (e.target.classList && e.target.classList.contains("abbr-term")) show(e.target);
     });
     document.addEventListener("focusout", (e) => {
-      if (e.target.classList && e.target.classList.contains("abbr-term")) hide(e.target);
+      if (e.target === activeTerm) hide();
     });
-    window.addEventListener("scroll", () => { if (activeTerm) placeTooltip(activeTerm); }, { passive: true });
-    window.addEventListener("resize", () => { if (activeTerm) placeTooltip(activeTerm); });
+    document.addEventListener("pointerdown", (e) => {
+      if (e.target.classList.contains("abbr-term")) show(e.target);
+      else if (e.target !== tooltip) hide();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape" || !activeTerm) return;
+      e.preventDefault();
+      hide();
+    }, true);
+    document.addEventListener("close", hide, true);
+    document.addEventListener("scroll", placeTooltip, { capture: true, passive: true });
+    window.addEventListener("resize", placeTooltip);
   }
 
   function recipeImage(i) {
@@ -209,10 +236,6 @@
     if (!foodGrid) return;
 
     const foodSearch = byId("foodSearch");
-    const params = new URLSearchParams(window.location.search);
-    const status = params.get("status");
-    foodSearch.value = params.get("q") || "";
-    const state = { status: Object.hasOwn(STATUS_LABEL, status) ? status : "all", cat: "all", query: foodSearch.value };
     const statusFilters = $(".status-filters");
     const statusButtons = $$(".chip-status", statusFilters);
     const catFilters = byId("catFilters");
@@ -227,6 +250,47 @@
       .concat(FOOD_CATEGORIES.map(c =>
         `<button class="cat-chip" type="button" data-cat="${c.id}" aria-pressed="false"><span class="cat-ico"><img src="assets/img/categories/${c.id}.webp" alt="" loading="lazy" onerror="this.closest('.cat-ico').classList.add('noimg')"><span class="cat-emoji" aria-hidden="true">${c.icon}</span></span> ${c.label}</button>`
       )).join("");
+
+    const catButtons = $$(".cat-chip", catFilters);
+    let state;
+
+    function restoreFilters() {
+      const params = new URLSearchParams(window.location.search);
+      // Some browsers only allow file pages to save state without changing the URL.
+      const saved = window.location.protocol === "file:" && history.state?.foodFilters;
+      const { query, status, cat } = saved || {
+        query: params.get("q") || "", status: params.get("status"), cat: params.get("cat")
+      };
+      const statusButton = statusButtons.find(b => b.dataset.status === status) || statusButtons[0];
+      const catButton = catButtons.find(b => b.dataset.cat === cat) || catButtons[0];
+      if (foodSearch.value !== query) foodSearch.value = query;
+      const next = { query: foodSearch.value, status: statusButton.dataset.status, cat: catButton.dataset.cat };
+      if (state && state.query === next.query && state.status === next.status && state.cat === next.cat) return;
+      state = next;
+      selectFilterButton(statusButtons, statusButton);
+      selectFilterButton(catButtons, catButton);
+      renderFoods();
+    }
+
+    function updateFilters(changes) {
+      Object.assign(state, changes);
+      try {
+        if (window.location.protocol === "file:") {
+          history.replaceState({ ...history.state, foodFilters: state }, "");
+        } else {
+          const url = new URL(window.location.href);
+          const params = url.searchParams;
+          if (state.query) params.set("q", state.query);
+          else params.delete("q");
+          for (const key of ["status", "cat"]) {
+            if (state[key] === "all") params.delete(key);
+            else params.set(key, state[key]);
+          }
+          history.replaceState(history.state, "", url);
+        }
+      } catch (e) { /* Filtering still works when browser history is unavailable. */ }
+      renderFoods();
+    }
 
     function foodCard(f) {
       const instead = f.instead
@@ -269,20 +333,19 @@
     statusFilters.addEventListener("click", (e) => {
       const btn = e.target.closest(".chip-status");
       if (!btn) return;
-      state.status = btn.dataset.status;
       selectFilterButton(statusButtons, btn);
-      renderFoods();
+      updateFilters({ status: btn.dataset.status });
     });
     catFilters.addEventListener("click", (e) => {
       const btn = e.target.closest(".cat-chip");
       if (!btn) return;
-      selectFilterButton($$(".cat-chip", catFilters), btn);
-      state.cat = btn.dataset.cat;
-      renderFoods();
+      selectFilterButton(catButtons, btn);
+      updateFilters({ cat: btn.dataset.cat });
     });
-    foodSearch.addEventListener("input", (e) => { state.query = e.target.value; renderFoods(); });
-    selectFilterButton(statusButtons, statusButtons.find(button => button.dataset.status === state.status));
-    renderFoods();
+    foodSearch.addEventListener("input", () => updateFilters({ query: foodSearch.value }));
+    window.addEventListener("pageshow", restoreFilters);
+    window.addEventListener("popstate", restoreFilters);
+    restoreFilters();
   })();
 
   /* --------------------------- SWAPS --------------------------- */
@@ -407,7 +470,7 @@
       recipeTrigger = trigger;
       modal.showModal();
       document.body.style.overflow = "hidden";
-      modal.scrollTop = 0;
+      modalBody.scrollTop = 0;
     }
 
     recipeGrid.addEventListener("click", (e) => {
@@ -481,4 +544,5 @@
     annotateAbbreviations($("main"));
     initAbbreviationTooltips();
   }
+  document.body.classList.add("app-ready");
 })();

@@ -7,21 +7,32 @@
   <title>Food List · SIBO Plate</title>
 
   <link rel="preload" href="fonts/nunito-sans.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="css/styles.css?v=20261115-4" />
+  <link rel="stylesheet" href="css/styles.css?v=20261209-1" />
   <link rel="icon" href="assets/img/logo-v2.webp" />
 </head>
 <body data-page="foods">
+  <script>
+    document.body.classList.add("loading");
+    document.addEventListener("DOMContentLoaded", () => document.body.classList.remove("loading"));
+  </script>
+  <nav class="basic-nav" aria-label="Primary">
+    <a href="index.html">Home</a><a href="foods.html">Food List</a><a href="swaps.html">Swaps</a>
+    <a href="meals.html">A Week's Food</a><a href="recipes.html">Recipes</a>
+    <a href="eating-out.html">Eating Out</a><a href="journey.html">The Journey</a>
+  </nav>
+  <p class="load-notice" role="status">Some features are unavailable. Enable JavaScript and <a href="">reload this page</a>. If you are offline, keep the js folder alongside the HTML files.</p>
   <main>
     <section id="explorer" class="section">
       <div class="section-head">
         <h1>Food List</h1>
         <p class="section-sub">Search by name or filter by rating and category. Ratings apply to the first phase of the low-FODMAP diet.</p>
       </div>
+      <p class="load-progress" role="status">Loading foods...</p>
 
       <div class="explorer-controls">
         <div class="search-wrap" role="search" aria-label="Food List">
           <svg class="search-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.25"/><path d="m15.2 15.2 4.3 4.3"/></svg>
-          <input id="foodSearch" type="search" placeholder="Try garlic, oats or apple" aria-label="Search foods" />
+          <input id="foodSearch" type="search" autocomplete="off" placeholder="Try garlic, oats or apple" aria-label="Search foods" />
         </div>
         <div class="status-filters" role="group" aria-label="Filter by food rating">
           <button class="chip chip-status is-active" type="button" data-status="all" aria-pressed="true">All</button>
@@ -40,8 +51,8 @@
     </section>
   </main>
 
-  <script src="js/data.js?v=20261115-3"></script>
-  <script src="js/layout.js?v=20261113-1"></script>
-  <script src="js/app.js?v=20261115-3"></script>
+  <script src="js/data.js?v=20261209-1"></script>
+  <script src="js/layout.js?v=20261209-1"></script>
+  <script src="js/app.js?v=20261209-1"></script>
 </body>
 </html>

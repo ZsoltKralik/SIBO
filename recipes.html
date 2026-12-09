@@ -7,10 +7,20 @@
   <title>Recipes · SIBO Plate</title>
 
   <link rel="preload" href="fonts/nunito-sans.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="css/styles.css?v=20261115-4" />
+  <link rel="stylesheet" href="css/styles.css?v=20261209-1" />
   <link rel="icon" href="assets/img/logo-v2.webp" />
 </head>
 <body data-page="recipes">
+  <script>
+    document.body.classList.add("loading");
+    document.addEventListener("DOMContentLoaded", () => document.body.classList.remove("loading"));
+  </script>
+  <nav class="basic-nav" aria-label="Primary">
+    <a href="index.html">Home</a><a href="foods.html">Food List</a><a href="swaps.html">Swaps</a>
+    <a href="meals.html">A Week's Food</a><a href="recipes.html">Recipes</a>
+    <a href="eating-out.html">Eating Out</a><a href="journey.html">The Journey</a>
+  </nav>
+  <p class="load-notice" role="status">Some features are unavailable. Enable JavaScript and <a href="">reload this page</a>. If you are offline, keep the js folder alongside the HTML files.</p>
   <main>
     <section id="recipes" class="section">
       <div class="section-head">
@@ -18,6 +28,7 @@
         <h1>Recipes that just work</h1>
         <p class="section-sub">Explore 90 recipes inspired by low-FODMAP ingredients. Check portions and packaged ingredients in the Food List as you plan a meal.</p>
       </div>
+      <p class="load-progress" role="status">Loading recipes...</p>
 
       <div id="recipeFilters" class="cat-filters" role="group" aria-label="Filter recipes by type"></div>
       <p id="recipeCount" class="result-count" aria-live="polite"></p>
@@ -28,13 +39,16 @@
   <!-- ============================ RECIPE MODAL ============================ -->
   <dialog id="recipeModal" class="modal" aria-labelledby="modalTitle">
     <div class="modal-card">
-      <button class="modal-close" type="button" aria-label="Close recipe" autofocus>×</button>
-      <div id="modalBody"></div>
+      <div class="modal-toolbar">
+        <span>Recipe details</span>
+        <button class="modal-close" type="button" aria-label="Close recipe" autofocus>×</button>
+      </div>
+      <div id="modalBody" role="region" aria-labelledby="modalTitle" tabindex="0"></div>
     </div>
   </dialog>
 
-  <script src="js/data.js?v=20261115-3"></script>
-  <script src="js/layout.js?v=20261113-1"></script>
-  <script src="js/app.js?v=20261115-3"></script>
+  <script src="js/data.js?v=20261209-1"></script>
+  <script src="js/layout.js?v=20261209-1"></script>
+  <script src="js/app.js?v=20261209-1"></script>
 </body>
 </html>
