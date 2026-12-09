@@ -469,7 +469,20 @@ const CHEAT_SHEET = {
     { group: "Dairy",       items: "Lactose-free milk and yogurt, hard cheese, feta" },
     { group: "Flavour",     items: "Filtered garlic-infused oil, chives, ginger, lemon and fresh herbs" }
   ],
-  moderate: ["Almonds", "Grapes", "Canned chickpeas", "Oat milk / oat drink", "Halloumi"],
+  moderate: [
+    { group: "Vegetables", items: "Cherry tomatoes, green peas, fresh corn on the cob",
+      foods: ["Cherry tomato", "Green peas (fresh or frozen)", "Sweet corn (fresh on the cob)"] },
+    { group: "Fruit",      items: "Ripe bananas, avocado",
+      foods: ["Banana (ripe)", "Avocado"] },
+    { group: "Pulses",     items: "Canned lentils and kidney beans, drained and rinsed",
+      foods: ["Canned lentils", "Red kidney beans (canned)"] },
+    { group: "Dairy",      items: "Cream cheese, cottage cheese",
+      foods: ["Cream cheese", "Cottage cheese"] },
+    { group: "Snacks",     items: "Milk chocolate, white chocolate, hazelnuts",
+      foods: ["Milk chocolate bar", "White chocolate", "Hazelnuts"] },
+    { group: "Drinks",     items: "Orange juice, pineapple juice, cranberry juice",
+      foods: ["Orange juice", "Pineapple juice", "Cranberry juice"] }
+  ],
   avoid: [
     { group: "Seasoning",   items: "Onion bulbs, garlic cloves, onion and garlic powder" },
     { group: "Grains",      items: "Conventional wheat bread and pasta, rye crispbread" },

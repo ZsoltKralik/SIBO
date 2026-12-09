@@ -156,7 +156,7 @@ FOODS = [
 FOOD_CATEGORIES = [ { id: "popular", label: "Popular & Fast Food", icon: "🍟" }, ... ];
 //                    └ a food's `cat` must match one of these `id`s
 
-CHEAT_SHEET = { eat: [ { group, items } ], moderate: [foodName], avoid: [ { group, items } ] };
+CHEAT_SHEET = { eat: [ { group, items } ], moderate: [ { group, items, foods: [foodName] } ], avoid: [ { group, items } ] };
 PRINCIPLES  = [ { icon, title, body } ];                                    // Home golden rules
 SWAPS       = [ { icon, avoid, avoidWhy, eat, eatHow } ];                    // Swaps page
 WEEK_PLAN   = [ { day, meals: [ { slot, icon, title, detail } ] } ];         // A Week's Food (7 days)

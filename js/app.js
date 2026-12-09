@@ -218,17 +218,16 @@
   })();
 
   /* --------------------------- AT A GLANCE --------------------------- */
-  fill("glanceEat", CHEAT_SHEET.eat.map(r =>
-    `<li><span class="g-group">${r.group}</span><span class="g-items">${r.items}</span></li>`).join(""));
-  if (byId("glanceModerate")) {
-    const foods = CHEAT_SHEET.moderate
-      .map(name => FOODS.find(food => food.name === name && food.status === "yellow"))
-      .filter(Boolean);
-    fill("glanceModerate", foods.map(food =>
-      `<li><span class="g-group">${food.name}</span><span class="g-items">${food.note}</span></li>`).join(""));
+  if (byId("glance")) {
+    const renderGroups = groups => groups.map(({ group, items }) =>
+      `<li><span class="g-group">${group}</span><span class="g-items">${items}</span></li>`).join("");
+    // Keep each summary in sync with the foods shown by the serving-size link.
+    const moderate = new Set(FOODS.filter(f => f.status === "yellow").map(f => f.name));
+    const groups = CHEAT_SHEET.moderate.filter(row => row.foods.every(name => moderate.has(name)));
+    fill("glanceEat", renderGroups(CHEAT_SHEET.eat));
+    fill("glanceModerate", renderGroups(groups));
+    fill("glanceAvoid", renderGroups(CHEAT_SHEET.avoid));
   }
-  fill("glanceAvoid", CHEAT_SHEET.avoid.map(r =>
-    `<li><span class="g-group">${r.group}</span><span class="g-items">${r.items}</span></li>`).join(""));
   fill("principles", PRINCIPLES.map(p => `
     <article class="principle info-card">
       <div class="principle-icon" aria-hidden="true">${p.icon}</div>

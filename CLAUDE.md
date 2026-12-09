@@ -84,7 +84,7 @@ starts at the left (Monday).
 FOOD_CATEGORIES = [ { id, label, icon } ]                  // food-list filter chips; id matches FOODS.cat
 FOODS           = [ { name, cat, status, note, source, instead?, aliases? } ]
 FOOD_SOURCES    = { key: { name, url } }                    // public references listed on The Journey
-CHEAT_SHEET     = { eat:[{group,items}], moderate:[foodName], avoid:[...] }
+CHEAT_SHEET     = { eat:[{group,items}], moderate:[{group,items,foods:[foodName]}], avoid:[...] }
 PRINCIPLES      = [ { icon, title, body } ]                 // Home golden rules
 SWAPS           = [ { icon, avoid, avoidWhy, eat, eatHow } ]
 WEEK_PLAN       = [ { day, meals:[ { slot, icon, title, detail } ] } ]   // 7 days × 4 meals
