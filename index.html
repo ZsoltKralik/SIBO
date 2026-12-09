@@ -19,8 +19,8 @@
   <meta name="twitter:card" content="summary_large_image" />
 
   <link rel="preload" href="fonts/nunito-sans.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="css/styles.css?v=20261209-2" />
-  <link rel="stylesheet" href="css/home.css?v=20261209-2" />
+  <link rel="stylesheet" href="css/styles.css?v=20261209-3" />
+  <link rel="stylesheet" href="css/home.css?v=20261209-3" />
   <link rel="icon" href="assets/img/logo-v2.webp" />
 </head>
 <body data-page="home">
@@ -42,7 +42,7 @@
     </header>
 
     <div class="home-shell home-basics">
-      <section id="about-sibo" class="home-explainer home-explainer-sibo" aria-labelledby="sibo-title">
+      <section id="about-sibo" class="home-explainer info-card home-explainer-sibo" aria-labelledby="sibo-title">
         <figure class="home-sibo-image">
           <img src="assets/img/illustrations/sibo-overgrowth.webp" width="1536" height="1024" alt="Illustration highlighting bacteria in one loop of the small intestine" decoding="async" onerror="this.closest('figure').hidden = true" />
         </figure>
@@ -50,11 +50,11 @@
           <h2 id="sibo-title">What is SIBO?</h2>
           <p><strong>SIBO</strong> stands for small intestinal bacterial overgrowth. It happens when too many bacteria are present in the small intestine.</p>
           <p>Bloating, gas, pain and diarrhoea can occur. These symptoms overlap with irritable bowel syndrome (IBS), so a clinician can help determine the cause.</p>
-          <a class="home-source-link" href="https://patient.gastro.org/small-intestinal-bacterial-overgrowth-sibo/">American Gastroenterological Association <span aria-hidden="true">↗</span></a>
+          <a class="home-source-link" rel="external noreferrer" href="https://patient.gastro.org/small-intestinal-bacterial-overgrowth-sibo/">American Gastroenterological Association <span class="external-icon" aria-hidden="true">↗</span></a>
         </div>
       </section>
 
-      <section id="about-low-fodmap" class="home-explainer home-explainer-diet" aria-labelledby="diet-title">
+      <section id="about-low-fodmap" class="home-explainer info-card home-explainer-diet" aria-labelledby="diet-title">
         <h2 id="diet-title">What is a low-FODMAP diet?</h2>
         <p><strong>FODMAPs are fermentable carbohydrates</strong> in foods like milk and garlic. They can draw water into the gut, and bacteria can ferment them into gas. The diet starts by swapping high-FODMAP foods for lower-FODMAP choices.</p>
         <p>It is best studied for IBS. For SIBO, it may help manage symptoms. Diagnosis and treatment are separate steps with your clinician.</p>
@@ -64,7 +64,7 @@
           <li>Personalise <span>Keep tolerated foods</span></li>
         </ol>
         <div class="home-explainer-links">
-          <a class="home-source-link" href="https://www.monashfodmap.com/ibs-central/i-have-ibs/starting-the-low-fodMAP-diet/">Monash University <span aria-hidden="true">↗</span></a>
+          <a class="home-source-link" rel="external noreferrer" href="https://www.monashfodmap.com/ibs-central/i-have-ibs/starting-the-low-fodMAP-diet/">Monash University <span class="external-icon" aria-hidden="true">↗</span></a>
           <a class="home-text-link" href="journey.html">Explore the three phases <span aria-hidden="true">→</span></a>
         </div>
       </section>
@@ -89,24 +89,24 @@
       </div>
       <ul class="home-ratings" role="list" aria-label="Browse foods by rating">
         <li>
-          <a class="home-rating rating-surface s-green" href="foods.html?status=green">
+          <a class="home-rating action-card rating-surface s-green" href="foods.html?status=green">
             <span class="home-rating-mark" aria-hidden="true">✓</span>
             <span><strong>Enjoy</strong><span class="home-rating-description">Low-FODMAP options</span></span>
-            <span class="home-rating-arrow" aria-hidden="true">→</span>
+            <span class="card-arrow" aria-hidden="true">→</span>
           </a>
         </li>
         <li>
-          <a class="home-rating rating-surface s-yellow" href="foods.html?status=yellow">
+          <a class="home-rating action-card rating-surface s-yellow" href="foods.html?status=yellow">
             <span class="home-rating-mark" aria-hidden="true">~</span>
             <span><strong>Moderate</strong><span class="home-rating-description">Portion-sensitive foods</span></span>
-            <span class="home-rating-arrow" aria-hidden="true">→</span>
+            <span class="card-arrow" aria-hidden="true">→</span>
           </a>
         </li>
         <li>
-          <a class="home-rating rating-surface s-red" href="foods.html?status=red">
+          <a class="home-rating action-card rating-surface s-red" href="foods.html?status=red">
             <span class="home-rating-mark" aria-hidden="true">×</span>
             <span><strong>Avoid</strong><span class="home-rating-description">High-FODMAP foods</span></span>
-            <span class="home-rating-arrow" aria-hidden="true">→</span>
+            <span class="card-arrow" aria-hidden="true">→</span>
           </a>
         </li>
       </ul>
@@ -127,15 +127,15 @@
         <p><strong>Educational guidance, not medical advice.</strong> Food tolerance varies. Use this guide alongside your doctor or a registered dietitian. <a href="journey.html#sources">View sources</a></p>
       </aside>
       <div class="glance-grid">
-        <div class="glance-panel rating-surface s-green">
+        <div class="glance-panel info-card rating-surface s-green">
           <h3><span class="glance-badge">Enjoy</span> Build your plate</h3>
           <ul id="glanceEat" class="glance-list"></ul>
         </div>
-        <div class="glance-panel rating-surface s-yellow">
+        <div class="glance-panel info-card rating-surface s-yellow">
           <h3><span class="glance-badge">Moderate</span> Check portions</h3>
           <ul id="glanceModerate" class="glance-list"></ul>
         </div>
-        <div class="glance-panel rating-surface s-red">
+        <div class="glance-panel info-card rating-surface s-red">
           <h3><span class="glance-badge">Avoid</span> Leave off for now</h3>
           <ul id="glanceAvoid" class="glance-list"></ul>
         </div>
@@ -149,30 +149,30 @@
     <section class="home-tools" aria-label="More ways to explore">
       <ul class="home-shell home-tools-list">
         <li>
-          <a href="swaps.html">
+          <a class="action-card" href="swaps.html">
             <span class="home-tool-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4 4-4-4 4-4"/></svg>
             </span>
             <span><strong>Find a swap</strong><span class="home-tool-description">Alternatives for familiar favourites</span></span>
-            <span class="home-tool-arrow" aria-hidden="true">→</span>
+            <span class="card-arrow" aria-hidden="true">→</span>
           </a>
         </li>
         <li>
-          <a href="meals.html">
+          <a class="action-card" href="meals.html">
             <span class="home-tool-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m-12 4h3m3 0h2m-8 3h3"/></svg>
             </span>
             <span><strong>Plan your week</strong><span class="home-tool-description"><span id="statDays">7</span> days of sample meals</span></span>
-            <span class="home-tool-arrow" aria-hidden="true">→</span>
+            <span class="card-arrow" aria-hidden="true">→</span>
           </a>
         </li>
         <li>
-          <a href="eating-out.html">
+          <a class="action-card" href="eating-out.html">
             <span class="home-tool-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M4 3v5a3 3 0 0 0 6 0V3M7 3v18m12 0V3c-2 0-4 3.5-4 7v2h4"/></svg>
             </span>
             <span><strong>Plan a meal out</strong><span class="home-tool-description">What to order across <span id="statCuisines">21</span> cuisines</span></span>
-            <span class="home-tool-arrow" aria-hidden="true">→</span>
+            <span class="card-arrow" aria-hidden="true">→</span>
           </a>
         </li>
       </ul>
@@ -188,8 +188,8 @@
 
   </main>
 
-  <script src="js/data.js?v=20261209-2"></script>
-  <script src="js/layout.js?v=20261209-2"></script>
-  <script src="js/app.js?v=20261209-2"></script>
+  <script src="js/data.js?v=20261209-3"></script>
+  <script src="js/layout.js?v=20261209-3"></script>
+  <script src="js/app.js?v=20261209-3"></script>
 </body>
 </html>

@@ -202,14 +202,14 @@
       if (!r) return "";
       const category = RECIPE_CATS.find(c => c.id === r.meal);
       return `
-        <a class="home-recipe" href="${recipeLink(slug)}">
+        <a class="home-recipe action-card" href="${recipeLink(slug)}">
           ${recipeThumbnail(r, i)}
           <div class="home-recipe-body">
             <span class="home-label">${category.label}</span>
             <h3>${r.name}</h3>
             <div class="home-recipe-meta">
               <span>${r.time} · ${r.serves}</span>
-              <span class="home-link-arrow" aria-hidden="true">↗</span>
+              <span class="card-arrow" aria-hidden="true">→</span>
             </div>
           </div>
         </a>`;
@@ -230,7 +230,7 @@
   fill("glanceAvoid", CHEAT_SHEET.avoid.map(r =>
     `<li><span class="g-group">${r.group}</span><span class="g-items">${r.items}</span></li>`).join(""));
   fill("principles", PRINCIPLES.map(p => `
-    <article class="principle">
+    <article class="principle info-card">
       <div class="principle-icon" aria-hidden="true">${p.icon}</div>
       <h3>${p.title}</h3>
       <p>${p.body}</p>
@@ -302,7 +302,7 @@
       const instead = f.instead
         ? `<div class="food-instead rating-surface s-green">→ try instead: <b>${f.instead}</b></div>` : "";
       return `
-        <article class="food-card rating-surface s-${f.status}">
+        <article class="food-card info-card rating-surface s-${f.status}">
           <div class="food-card-top">
             <h2 class="food-name">${f.name}</h2>
             <span class="food-badge">${STATUS_LABEL[f.status]}</span>
@@ -362,7 +362,7 @@
 
   /* --------------------------- SWAPS --------------------------- */
   fill("swapGrid", SWAPS.map(s => `
-    <article class="swap-card">
+    <article class="swap-card info-card">
       <header class="swap-head">
         <span class="swap-emoji" aria-hidden="true">${s.icon}</span>
         <h2>${s.avoid}</h2>
@@ -383,7 +383,7 @@
 
   /* --------------------------- WEEK PLAN --------------------------- */
   fill("weekPlan", (typeof WEEK_PLAN !== "undefined" ? WEEK_PLAN : []).map(d => `
-    <article class="day-card">
+    <article class="day-card info-card">
       <h2 class="day-name">${d.day}</h2>
       <ul class="day-meals">
         ${d.meals.map(m => `
@@ -411,13 +411,13 @@
     function recipeCard(r, i) {
       return `
       <h2 class="recipe-heading" aria-labelledby="recipeName-${i}">
-        <button class="recipe-card" type="button" data-recipe="${i}" aria-haspopup="dialog">
+        <button class="recipe-card action-card" type="button" data-recipe="${i}" aria-haspopup="dialog">
           ${recipeThumbnail(r, i)}
           <span class="recipe-card-body">
             <span class="recipe-name" id="recipeName-${i}">${r.name}</span>
             <span class="recipe-tagline">${r.tagline}</span>
             <span class="recipe-meta"><span>⏱️ ${r.time}</span><span>🍽️ ${r.serves}</span></span>
-            <span class="recipe-open">Open recipe →</span>
+            <span class="recipe-open">Open recipe <span class="card-arrow" aria-hidden="true">→</span></span>
           </span>
         </button>
       </h2>`;
@@ -525,7 +525,7 @@
       ? `<span class="cuisine-ico"><img src="assets/img/cuisines/${slug}.webp" alt="" loading="lazy" onerror="this.closest('.cuisine-ico').classList.add('noimg')"><span class="cuisine-emoji" aria-hidden="true">${c.icon}</span></span>`
       : `<span class="cuisine-ico noimg"><span class="cuisine-emoji" aria-hidden="true">${c.icon}</span></span>`;
     return `
-    <article class="cuisine-card">
+    <article class="cuisine-card info-card">
       <div class="cuisine-head">
         ${ico}
         <h2>${c.name}</h2>
@@ -544,7 +544,7 @@
 
   /* --------------------------- PHASES --------------------------- */
   fill("phaseTrack", PHASES.map(p => `
-    <article class="phase-card p-${p.color}">
+    <article class="phase-card info-card p-${p.color}">
       <div class="phase-num">${p.num}</div>
       <h2>${p.name}</h2>
       <span class="phase-duration">${p.duration}</span>
@@ -553,14 +553,14 @@
 
   /* --------------------------- TIPS --------------------------- */
   fill("tipGrid", TIPS.map(t => `
-    <article class="tip-card">
+    <article class="tip-card info-card">
       <span class="tip-emoji" aria-hidden="true">${t.icon}</span>
       <div><h3>${t.title}</h3><p>${t.body}</p></div>
     </article>`).join(""));
 
   /* --------------------------- SOURCES --------------------------- */
   fill("sourceList", SOURCES.map(s =>
-    `<li><a href="${s.url}" target="_blank" rel="noopener noreferrer">${s.name}</a></li>`).join(""));
+    `<li><a class="action-card" href="${s.url}" rel="external noreferrer"><span>${s.name}</span><span class="card-arrow external-icon" aria-hidden="true">↗</span></a></li>`).join(""));
 
   if (SHOW_ABBREVIATION_TOOLTIPS) {
     annotateAbbreviations($("main"));
