@@ -6,8 +6,9 @@
   <meta name="description" content="Search a low-FODMAP food guide with portion notes, alternatives and links to Monash University and NHS references." />
   <title>Food List · SIBO Plate</title>
 
+  <link rel="canonical" href="https://siboplate.net/foods" />
   <link rel="preload" href="fonts/nunito-sans.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="css/styles.css?v=20261209-1" />
+  <link rel="stylesheet" href="css/styles.css?v=20261209-2" />
   <link rel="icon" href="assets/img/logo-v2.webp" />
 </head>
 <body data-page="foods">
@@ -30,10 +31,16 @@
       <p class="load-progress" role="status">Loading foods...</p>
 
       <div class="explorer-controls">
-        <div class="search-wrap" role="search" aria-label="Food List">
-          <svg class="search-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.25"/><path d="m15.2 15.2 4.3 4.3"/></svg>
-          <input id="foodSearch" type="search" autocomplete="off" placeholder="Try garlic, oats or apple" aria-label="Search foods" />
-        </div>
+        <form class="food-search" role="search" aria-label="Food List">
+          <div class="search-wrap">
+            <svg class="search-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.25"/><path d="m15.2 15.2 4.3 4.3"/></svg>
+            <input id="foodSearch" type="search" autocomplete="off" enterkeyhint="go" placeholder="Try garlic, oats or apple" aria-label="Search foods" aria-controls="foodResults" />
+          </div>
+          <div class="food-search-summary">
+            <p id="resultCount" class="result-count" role="status" aria-atomic="true"></p>
+            <button type="submit" aria-controls="foodResults">View results <span aria-hidden="true">↓</span></button>
+          </div>
+        </form>
         <div class="status-filters" role="group" aria-label="Filter by food rating">
           <button class="chip chip-status is-active" type="button" data-status="all" aria-pressed="true">All</button>
           <button class="chip chip-status s-green" type="button" data-status="green" aria-pressed="false"><span class="dot" aria-hidden="true"></span> Enjoy</button>
@@ -45,14 +52,15 @@
       <div id="catFilters" class="cat-filters" role="group" aria-label="Filter by category"></div>
 
       <p class="food-guide-note"><strong>Enjoy</strong> marks lower-FODMAP choices. <strong>Moderate</strong> calls for a smaller portion. <strong>Avoid</strong> marks higher-FODMAP choices for this phase. Use the preparation and serving notes on each card. See the <a href="https://www.monashfodmap.com/ibs-central/i-have-ibs/get-the-app/" target="_blank" rel="noopener noreferrer">Monash FODMAP Food Guide</a> for other foods and servings.</p>
-      <p id="resultCount" class="result-count" aria-live="polite"></p>
-      <div id="foodGrid" class="food-grid"></div>
-      <p id="noResults" class="no-results" hidden>Try another name or clear a filter. For other foods and tested servings, consult the <a href="https://www.monashfodmap.com/ibs-central/i-have-ibs/get-the-app/" target="_blank" rel="noopener noreferrer">Monash FODMAP Food Guide</a>.</p>
+      <div id="foodResults" role="region" aria-labelledby="resultCount" tabindex="-1">
+        <div id="foodGrid" class="food-grid"></div>
+        <p id="noResults" class="no-results" hidden>Try another name or clear a filter. For other foods and tested servings, consult the <a href="https://www.monashfodmap.com/ibs-central/i-have-ibs/get-the-app/" target="_blank" rel="noopener noreferrer">Monash FODMAP Food Guide</a>.</p>
+      </div>
     </section>
   </main>
 
-  <script src="js/data.js?v=20261209-1"></script>
-  <script src="js/layout.js?v=20261209-1"></script>
-  <script src="js/app.js?v=20261209-1"></script>
+  <script src="js/data.js?v=20261209-2"></script>
+  <script src="js/layout.js?v=20261209-2"></script>
+  <script src="js/app.js?v=20261209-2"></script>
 </body>
 </html>

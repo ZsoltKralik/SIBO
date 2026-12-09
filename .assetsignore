@@ -1,5 +1,6 @@
 # Only the public site is served from this directory.
 /*
+!/404.html
 !/index.html
 !/foods.html
 !/swaps.html

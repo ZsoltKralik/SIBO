@@ -1393,7 +1393,7 @@ const RECIPES = [
     why: "Shop crisps often carry onion or garlic powder. Baked kale gives you the salty crunch from a single low-FODMAP green.",
     ingredients: ["1 bunch kale, stems removed, torn into pieces", "14 g olive oil", "3 g salt", "5 g grated parmesan (optional)", "Pinch of paprika"],
     steps: [
-      "Heat the oven to 160C / 320F and line two trays.",
+      "Heat the oven to 160°C and line two trays.",
       "Dry the kale well, then massage it with the oil, salt and paprika.",
       "Spread in a single layer, not touching, and bake 12-15 minutes until crisp.",
       "Cool for a couple of minutes (they crisp further) and dust with parmesan."
@@ -1457,7 +1457,7 @@ const RECIPES = [
     why: "Plain salmon and rice are naturally low in FODMAPs; a small amount of miso adds savoury depth when it is spread across four bowls.",
     ingredients: ["400 g salmon fillet, cut into 4 pieces", "320 g cooked white rice", "18 g white miso paste", "20 g maple syrup", "15 g tamari", "10 g rice wine vinegar", "150 g bok choy, sliced", "1 cucumber, thinly sliced", "2 carrots, shredded", "10 g sesame seeds"],
     steps: [
-      "Heat the oven to 200C / 400F and line a tray.",
+      "Heat the oven to 200°C and line a tray.",
       "Whisk the miso, maple, tamari and vinegar; brush over the salmon and bake 12-15 minutes, until it flakes easily.",
       "Steam or pan-wilt the bok choy while the salmon cooks.",
       "Build bowls with rice, bok choy, cucumber and carrot, then top with salmon and sesame."
@@ -1512,7 +1512,7 @@ const RECIPES = [
     steps: [
       "Cook the polenta in stock or water until very thick; stir in parmesan, chives, salt and pepper.",
       "Press into a lined small tray and cool until firm enough to cut.",
-      "Cut into 16 squares, brush with infused oil and bake at 220C / 425F for 18-20 minutes, turning once."
+      "Cut into 16 squares, brush with infused oil and bake at 220°C for 18-20 minutes, turning once."
     ], safety: "Use garlic-infused oil for flavour, never garlic powder or a stock cube with onion." },
 
   { meal: "snacks", icon: "🥒", name: "Cucumber, Feta & Walnut Rice Cake Bites", tagline: "A crunchy snack plate that is ready in minutes.",
@@ -1530,7 +1530,7 @@ const RECIPES = [
     why: "A measured portion of oats, walnuts, pumpkin seeds and maple turns into a simple dessert or afternoon treat without dried fruit.",
     ingredients: ["90 g rolled oats", "60 g walnuts, chopped", "35 g pumpkin seeds", "40 g maple syrup", "1 egg white", "3 g cinnamon", "Pinch of salt"],
     steps: [
-      "Heat the oven to 170C / 340F and line a tray.",
+      "Heat the oven to 170°C and line a tray.",
       "Mix oats, walnuts, pumpkin seeds, cinnamon and salt; stir in maple and egg white until clumpy.",
       "Spoon into 12 small clusters and bake 15-18 minutes until crisp at the edges.",
       "Cool completely before lifting from the tray."

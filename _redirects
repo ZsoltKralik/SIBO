@@ -1,0 +1,8 @@
+# Serve offline-compatible links without redirecting the browser.
+/index.html      /            200
+/foods.html      /foods       200
+/swaps.html      /swaps       200
+/meals.html      /meals       200
+/recipes.html    /recipes     200
+/eating-out.html /eating-out  200
+/journey.html    /journey     200

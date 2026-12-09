@@ -46,6 +46,9 @@
 
   function annotateAbbreviations(root) {
     if (!root) return;
+    // Keep every occurrence available by touch and mouse, but only tab to the
+    // first definition of each term in long lists. Rebuild after filtering.
+    const seen = root.matches("#foodGrid, #swapGrid") ? new Set() : null;
     const skipTags = new Set(["SCRIPT", "STYLE", "NOSCRIPT", "TEXTAREA", "INPUT", "SELECT", "OPTION"]);
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
       acceptNode(node) {
@@ -74,7 +77,10 @@
         span.className = "abbr-term";
         span.textContent = match;
         span.dataset.tooltip = ABBREVIATIONS[key];
-        if (!node.parentElement.closest("a, button, summary")) span.tabIndex = 0;
+        if (!node.parentElement.closest("a, button, summary") && !seen?.has(key)) {
+          span.tabIndex = 0;
+          seen?.add(key);
+        }
         frag.append(span);
         lastIndex = index + match.length;
         return match;
@@ -298,7 +304,7 @@
       return `
         <article class="food-card rating-surface s-${f.status}">
           <div class="food-card-top">
-            <span class="food-name">${f.name}</span>
+            <h2 class="food-name">${f.name}</h2>
             <span class="food-badge">${STATUS_LABEL[f.status]}</span>
           </div>
           <p class="food-note">${f.note}</p>
@@ -343,6 +349,12 @@
       updateFilters({ cat: btn.dataset.cat });
     });
     foodSearch.addEventListener("input", () => updateFilters({ query: foodSearch.value }));
+    foodSearch.form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const results = byId("foodResults");
+      results.focus({ preventScroll: true });
+      results.scrollIntoView({ block: "start" });
+    });
     window.addEventListener("pageshow", restoreFilters);
     window.addEventListener("popstate", restoreFilters);
     restoreFilters();
@@ -353,7 +365,7 @@
     <article class="swap-card">
       <header class="swap-head">
         <span class="swap-emoji" aria-hidden="true">${s.icon}</span>
-        <h3>${s.avoid}</h3>
+        <h2>${s.avoid}</h2>
       </header>
       <div class="swap-body">
         <div class="swap-skip rating-surface s-red">
@@ -372,7 +384,7 @@
   /* --------------------------- WEEK PLAN --------------------------- */
   fill("weekPlan", (typeof WEEK_PLAN !== "undefined" ? WEEK_PLAN : []).map(d => `
     <article class="day-card">
-      <h3 class="day-name">${d.day}</h3>
+      <h2 class="day-name">${d.day}</h2>
       <ul class="day-meals">
         ${d.meals.map(m => `
           <li class="day-meal">
@@ -398,15 +410,17 @@
 
     function recipeCard(r, i) {
       return `
-      <button class="recipe-card" type="button" data-recipe="${i}" aria-haspopup="dialog">
-        ${recipeThumbnail(r, i)}
-        <span class="recipe-card-body">
-          <h3>${r.name}</h3>
-          <p class="recipe-tagline">${r.tagline}</p>
-          <div class="recipe-meta"><span>⏱️ ${r.time}</span><span>🍽️ ${r.serves}</span></div>
-          <div class="recipe-open">Open recipe →</div>
-        </span>
-      </button>`;
+      <h2 class="recipe-heading" aria-labelledby="recipeName-${i}">
+        <button class="recipe-card" type="button" data-recipe="${i}" aria-haspopup="dialog">
+          ${recipeThumbnail(r, i)}
+          <span class="recipe-card-body">
+            <span class="recipe-name" id="recipeName-${i}">${r.name}</span>
+            <span class="recipe-tagline">${r.tagline}</span>
+            <span class="recipe-meta"><span>⏱️ ${r.time}</span><span>🍽️ ${r.serves}</span></span>
+            <span class="recipe-open">Open recipe →</span>
+          </span>
+        </button>
+      </h2>`;
     }
 
     function renderRecipes() {
@@ -492,8 +506,16 @@
       }
     });
 
-    const linkedRecipe = RECIPE_SLUGS.indexOf(pageUrl.searchParams.get("recipe"));
-    if (linkedRecipe !== -1) openRecipe(linkedRecipe);
+    if (pageUrl.searchParams.has("recipe")) {
+      const linkedRecipe = RECIPE_SLUGS.indexOf(pageUrl.searchParams.get("recipe"));
+      if (linkedRecipe !== -1) {
+        openRecipe(linkedRecipe);
+      } else {
+        const notice = byId("recipeNotice");
+        notice.hidden = false;
+        notice.focus({ preventScroll: true });
+      }
+    }
   })();
 
   /* --------------------------- CUISINES --------------------------- */
@@ -506,7 +528,7 @@
     <article class="cuisine-card">
       <div class="cuisine-head">
         ${ico}
-        <h3>${c.name}</h3>
+        <h2>${c.name}</h2>
         <span class="verdict ${c.verdict}">${c.verdictLabel}</span>
       </div>
       <div class="cuisine-options rating-surface s-green">

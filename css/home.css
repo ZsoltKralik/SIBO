@@ -117,7 +117,7 @@
 }
 
 .home-explainer-sibo:has(.home-sibo-image[hidden]) { grid-template-columns: 1fr; }
-.home-explainer-diet { background: var(--home-soft); }
+.home-explainer-diet { background: var(--home-soft); container-type: inline-size; }
 
 .home-explainer h2,
 .home-lookup h2 {
@@ -179,9 +179,9 @@
   font-weight: 650;
 }
 
-.home-explainer-links { display: flex; align-items: center; flex-wrap: wrap; gap: 0 16px; }
+.home-explainer-links { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 16px; margin-top: 6px; }
 .home-source-link, .home-explainer-links .home-text-link { font-size: .82rem; }
-.home-source-link { display: inline-block; margin-top: 8px; font-weight: 800; text-decoration: underline; text-underline-offset: .2em; }
+.home-source-link { display: inline-flex; align-items: center; gap: 5px; min-height: 40px; margin-top: 8px; font-weight: 800; text-decoration: underline; text-underline-offset: .2em; }
 .home-explainer-links .home-source-link { margin: 0; }
 
 .home-lookup {
@@ -514,7 +514,7 @@
 
 .glance-list li {
   display: grid;
-  grid-template-columns: minmax(78px, .38fr) 1fr;
+  grid-template-columns: minmax(6em, .38fr) 1fr;
   align-items: baseline;
   gap: 9px;
   padding-block: 10px;
@@ -631,13 +631,23 @@
   .home-note { align-items: start; }
 }
 
+@container (max-width: 330px) {
+  .home-diet-steps { grid-template-columns: 1fr; gap: 0; }
+  .home-diet-steps li { display: grid; grid-template-columns: 1fr 1.2fr; align-items: baseline; gap: 10px; padding-inline: 0; }
+  .home-diet-steps span { margin-top: 0; }
+}
+
+@media (max-width: 420px) {
+  .glance-list li, #glanceModerate li { grid-template-columns: 1fr; gap: 2px; }
+}
+
 @media (max-width: 380px) {
   .home-sibo-image { width: 66px; height: 66px; }
   .home-explainer-sibo:has(.home-sibo-image:not([hidden])) .home-explainer-body :is(h2, p:first-of-type) { padding-inline-end: 78px; }
-  .home-diet-steps li { padding-inline: 3px; }
-  .home-search { gap: 8px; padding-left: 10px; }
-  .home-search button { padding-inline: 11px; }
-  .home-search-icon { width: 18px; height: 18px; }
+  .home-search { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 10px; padding: 7px; }
+  .home-search input { min-height: 40px; }
+  .home-search button { grid-column: 1 / -1; }
+  .home-search-icon { width: 18px; height: 18px; margin-left: 6px; }
   .home-lookup-links { gap: 0 12px; }
   .home-lookup-links a { font-size: .79rem; }
   .home-ratings { gap: 7px; }

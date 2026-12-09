@@ -115,6 +115,7 @@
   const toTop = document.querySelector(".to-top");
   if (toTop) toTop.addEventListener("click", (e) => {
     e.preventDefault();
+    document.querySelector(".site-header .brand").focus({ preventScroll: true });
     window.scrollTo({ top: 0 });
   });
 
@@ -127,9 +128,7 @@
      which is unreachable for any element taller than viewport / 0.06 - so the
      food list stayed at opacity:0 until a scroll happened to nudge it. */
   const revealTargets = Array.from(document.querySelectorAll(".section"));
-  revealTargets.forEach(el => el.classList.add("reveal"));
-
-  const revealNow = (el) => el.classList.add("in");
+  const revealNow = (el) => el.classList.add("reveal", "in");
   const inViewport = (el) => {
     const r = el.getBoundingClientRect();
     const vh = window.innerHeight || document.documentElement.clientHeight;
@@ -140,7 +139,12 @@
     const io = new IntersectionObserver((entries) => {
       entries.forEach(en => { if (en.isIntersecting) { revealNow(en.target); io.unobserve(en.target); } });
     }, { threshold: 0 });
-    revealTargets.forEach(el => inViewport(el) ? revealNow(el) : io.observe(el));
+    revealTargets.forEach(el => {
+      // Measuring after applying the hidden style starts a fade even above the fold.
+      if (inViewport(el)) return revealNow(el);
+      el.classList.add("reveal");
+      io.observe(el);
+    });
   } else {
     revealTargets.forEach(revealNow);
   }
